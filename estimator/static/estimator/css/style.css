@@ -248,3 +248,205 @@ p {
     }
 }
 
+/* Financial results */
+
+.financial-results {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.financial-results h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+/* Total assignment cost */
+
+.total-cost-summary {
+    background-color: #172b4d;
+    color: #ffffff;
+    padding: 28px;
+    border-radius: 8px;
+    margin: 24px 0;
+}
+
+.total-cost-summary h3 {
+    color: #ffffff;
+    margin-top: 0;
+}
+
+.total-cost-summary p {
+    color: #e2e8f0;
+}
+
+.total-cost-summary .total-cost-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+/* Financial summary cards */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.result-card {
+    background-color: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.result-card h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.result-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #172b4d;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.result-card p:not(.result-value) {
+    font-size: 14px;
+    color: #64748b;
+}
+/* Financial breakdown tables */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 16px 0 24px;
+}
+
+.results-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.results-table th,
+.results-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #dbe2ea;
+}
+
+.results-table th {
+    text-align: left;
+}
+
+.results-table td {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.results-table thead {
+    background-color: #172b4d;
+    color: #ffffff;
+}
+
+.results-table thead th:not(:first-child) {
+    text-align: right;
+}
+
+/* Financial table row types */
+
+.category-row {
+    background-color: #e8eef5;
+    color: #172b4d;
+    font-weight: 600;
+}
+
+.subtotal-row {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+.deduction-row td {
+    color: #b91c1c;
+}
+
+.total-row {
+    background-color: #172b4d;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.multiple-row {
+    background-color: #e8eef5;
+    font-weight: 600;
+}
+
+.calculation-note {
+    font-size: 13px;
+    color: #64748b;
+}
+/* Calculation assumptions */
+
+.assumptions-section {
+    background-color: #f8fafc;
+    border: 1px solid #dbe2ea;
+    border-left: 4px solid #172b4d;
+    border-radius: 6px;
+    padding: 24px;
+    margin-top: 32px;
+}
+
+.assumptions-section h3 {
+    margin-top: 0;
+}
+
+.assumptions-section ul {
+    padding-left: 22px;
+}
+
+.assumptions-section li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.assumptions-section p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 20px;
+}
+/* Responsive financial results */
+
+@media (max-width: 600px) {
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .total-cost-summary {
+        padding: 20px;
+    }
+
+    .total-cost-summary .total-cost-value {
+        font-size: 28px;
+    }
+
+    .result-value {
+        font-size: 22px;
+    }
+
+    .results-table th,
+    .results-table td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .assumptions-section {
+        padding: 16px;
+    }
+}

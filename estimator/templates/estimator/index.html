@@ -168,19 +168,357 @@
 
     </form>
 
-    {% if validated %}
+    {% if result %}
 
-        <div class="success-message" role="status">
-
-            <h3>Assignment Details Validated</h3>
-
-            <p>
-                All financial inputs have passed validation.
-                The calculation engine has not yet been connected.
+    <section class="financial-results">
+        <h2> Assignment Cost Summary</h2>
+        <p>
+            Estimated employer costs for the two-year assignment from Switzerland to the United Kingdom.
+        </p>
+        <!-- Total assignment cost -->
+         <div class="total-cost-summary">
+            <h3>Total Estimated Employer Cost</h3>
+            <p class="total-cost-value">
+                £{{result.total_employer_cost_gbp|floatformat:"2g"}}
             </p>
+            <p>
+                {{result.cost_multiple|floatformat:"4"}} times combined gross home remuneration.
+            </p>
+         </div>
+         <!-- Summary cards -->
+          <div class="results-grid">
+            <div class="result-card">
+                <h3> Year 1 Employer Cost</h3>
+                <p class="result-value">
+                    £{{result.year_1.total_employer_cost_gbp|floatformat:"2g"}}
+                </p>
+                <p>6 April 2026 - 5 April 2027</p>
+            </div>
+            <div class="result-card">
+                <h3> Year 2 Employer Cost</h3>
+                <p class="result-card">
+                    £{{ result.year_2.total_employer_cost_gbp|floatformat:"2g"}}
 
-        </div>
+                </p>
+                <p> April 2027 - 5 April 2028</p>
 
+            </div>
+            <div class="result-card">
+                <h3>Combined Home Remuneration</h3>
+                <p class="result-value">
+                    £{{ result.total_home_remuneration_gbp|floatformat:"2g"}}
+
+                </p>
+                </div>
+                <div class="result-card">
+                    <h3> Additional Assignment cost</h3>
+                    <p class="result-value">
+                        £ {{result.additional_assignment_cost_gbp|floatformat:"2g"}}
+
+                    </p>
+
+                </div>
+            </div>
+            {% with y1=result.year_1 y2=result.year_2 %}
+            <!-- Detailed financial breakdown-->
+             <h3>Detailed Financial Breakdown</h3>
+             <p>All amounts in the following table are expressed in GBP.</p>
+             <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Financial Component</th>
+                            <th scope="col">Year 1</th>
+                            <th scope="col"> Year 2</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        <!-- Home remuneration -->
+                         <tr class="category-row">
+                            <th colspan="3">Home Remuneration</th>
+                         </tr>
+                         <tr>
+                            <th scope="row">Annual Salary</th>
+                            <td>{{ y1.home_remuneration.annual_salary_gbp|floatformat:"2g"}}</td>
+                            <td>{{ y2.home_remuneration.annual_salary_gbp|floatformat:"2g"}}</td>
+                         </tr>
+                         <tr>
+                            <th scope="row">Annual Bonus</th>
+                            <td>{{ y1.home_remuneration.annual_bonus_gbp|floatformat:"2g" }}</td>
+                            <td>{{ y2.home_remuneration.annual_bonus_gbp|floatformat:"2g" }}</td>
+                         </tr>
+                         <tr class="subtotal-row">
+                            <th scope="row">Gross Home Remuneration</th>
+                            <td> {{ y1.home_remuneration.gross_pay_gbp|floatformat:"2g" }}</td>
+                            <td> {{ y2.home_remuneration.gross_pay_gbp|floatformat:"2g"}} </td>
+                         </tr>
+
+                         <!-- Assignment benefits -->
+
+                         <tr class="category-row">
+                            <th colspan="3">Assignment Benefits</th>
+
+                         </tr>
+                         <tr>
+                            <th scope="row">Housing</th>
+                            <td>{{ y1.assignment_benefits.housing_gbp|floatformat:"2g"}}</td>
+                            <td>{{ y2.assignment_benefits.housing_gbp|floatformat:"2g"}}</td>
+
+                         </tr>
+                         <tr>
+                            <th scope="row">Relocation Allowance</th>
+                            <td> {{ y1.assignment_benefits.relocation_allowance_gbp|floatformat:"2g"}} </td>
+                            <td> {{ y2.assignment_benefits.relocation_allowance_gbp|floatformat:"2g"}}</td>
+
+                         </tr>
+                         <tr>
+                            <th scope="row">Flights and Shipping</th>
+                            <td> {{ y1.assignment_benefits.flights_shipping_gbp|floatformat:"2g" }} </td>
+                            <td> {{ y2.assignment_benefits.flights_shipping_gbp|floatformat:"2g" }} </td>
+
+                         </tr>
+                         <tr>
+                            <th scope="row"> Temporary Accommodation</th>
+                            <td> {{ y1.assignment_benefits.temporary_accommodation_gbp| floatformat:"2g" }} </td>
+                            <td> {{ y2.assignment_benefits.temporary_accommodation_gbp| floatformat:"2g" }}</td>
+
+                         </tr>
+                         <tr class="subtotal-row">
+                            <th scope="row">Total Assignment Benefits</th>
+                            <td> {{ y1.assignment_benefits.total_benefits_gbp|floatformat:"2g" }} </td>
+                            <td> {{ y2.assignment_benefits.total_benefits_gbp|floatformat:"2g" }} </td>
+
+                         </tr>
+
+                         <!-- Actual tax and social security -->
+
+                         <tr class="category-row">
+                            <th colspan="3"> Tax and Social Security Costs </th>
+
+                         </tr>
+
+                         <tr>
+                            <th scope="row">UK Income Tax Including Gross-up</th>
+                            <td> {{ y1.grossed_up_tax_gbp|floatformat:"2g" }} </td>
+                            <td> {{ y2.grossed_up_tax_gbp|floatformat:"2g" }} </td>
+                         </tr>
+                         <tr>
+                            <th scope="row"> Actual Employee Social Security</th>
+                            <td> {{ y1.actual_employee_contributions_gbp|floatformat:"2g" }} </td>
+                            <td> {{ y2.actual_employee_contributions_gbp|floatformat:"2g" }} </td>
+
+                         </tr>
+                         <tr>
+                            <th scope="row"> Actual Employer Social Security</th>
+                            <td> {{ y1.actual_employer_contributions_gbp|floatformat:"2g" }}</td>
+                            <td> {{ y2.actual_employer_contributions_gbp|floatformat:"2g" }}</td>
+
+                         </tr>
+
+                         <!-- Hypothetical deductions -->
+
+                         <tr class="category-row">
+                            <th colspan="3"> Hypothetical Home Deductions</th>
+                         </tr>
+
+                         <tr class="deduction-row">
+                            <th scope="row">Hypothetical Swiss Income Tax </th>
+                            <td>-{{ y1.hypothetical_tax_gbp|floatformat:"2g" }}</td>
+                            <td>-{{ y2.hypothetical_tax_gbp|floatformat:"2g" }}</td>
+
+
+                         </tr>
+
+                         <tr class="deduction-row">
+                            <th scope="row">Hypothetical Swiss Social Security</th>
+                            <td>-{{ y1.hypothetical_social_security_gbp|floatformat:"2g"}}</td>
+                            <td>-{{ y2.hypothetical_social_security_gbp|floatformat:"2g"}}</td>
+                         </tr>
+
+
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <th scope="row">Total Employer Cost</th>
+                            <td> {{ y1.total_employer_cost_gbp|floatformat:"2g" }} </td>
+                            <td> {{ y2.total_employer_cost_gbp|floatformat:"2g" }}</td>
+
+                        </tr>
+                        <tr class="multiple-row">
+                            <th scope="row">Cost Multiple</th>
+                            <td> {{ y1.cost_multiple|floatformat:"4" }}</td>
+                            <td> {{ y2.cost_multiple|floatformat:"4" }}</td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+             </div>
+             <p class="calculation-note">
+                Calculations retain their original precision.
+                Displayed amounts are rounded to two decimal places.
+             </p>
+
+             <!-- Benefit tax classiication -->
+
+             <h3>UK Benefit Tax Clasification </h3>
+             <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Classification (GBP) </th>
+                            <th scope="col"> Year 1 </th>
+                            <th scope="col"> Year 2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"> Taxable Cash</th>
+                            <td> {{ y1.benefit_classification.taxable_cash_gbp|floatformat:"2g"}}</td>
+                            <td> {{ y2.benefit_classification.taxable_cash_gbp|floatformat:"2g"}}</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row"> Taxable Benefits in Kind</th>
+                            <td> {{ y1.benefit_classification.taxable_bik_gbp|floatformat:"2g" }}</td>
+                            <td> {{ y2.benefit_classification.taxable_bik_gbp|floatformat:"2g" }}</td>
+                        </tr>
+
+                        <tr>
+                        <th scope="row"> Exempt Benefits</th>
+                        <td> {{ y1.benefit_classification.exempt_benefits_gbp|floatformat:"2g"}}</td>
+                        <td> {{ y2.benefit_classification.exempt_benefits_gbp|floatformat:"2g"}}</td>
+                        </tr>
+                    <tr class="subtotal-row">
+                        <th scope="row"> Total Taxable Benefits</th>
+                        <td> {{ y1.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }} </td>
+                        <td> {{ y2.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }}</td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+             </div>
+             <!-- Individual benefit treatment -->
+            <h3> Individual Benefit Tax Treatment</h3>
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th scope="col"> Benefit and Tax Treatment</th>
+                            <th scope="col"> Year 1 (GBP) </th>
+                            <th scope="col"> Year 2 (GBP) </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Housing - Taxable Benefit in Kind </th>
+                            <td> {{ y1.benefit_classification.taxable_housing_gbp|floatformat:"2g"}}</td>
+                            <td> {{ y2.benefit_classification.taxable_housing_gbp|floatformat:"2g"}}</td>
+
+                        </tr>
+
+                        <tr>
+                            <th scope="row"> Relocation Allowance - Taxable Cash</th>
+                            <td> {{ y1.benefit_classification.taxable_relocation_allowance_gbp|floatformat:"2g"}}</td>
+                            <td> {{ y2.benefit_classification.taxable_relocation_allowance_gbp|floatformat:"2g"}}</td>
+
+                        </tr>
+
+                        <tr>
+                            <th scope="row"> Flights and Shipping - Exempt Portion</th>
+                            <td> {{ y1.benefit_classification.exempt_flights_shipping_gbp|floatformat:"2g"}}</td>
+                            <td> {{ y2.benefit_classification.exempt_flights_shipping_gbp|floatformat:"2g"}}</td>
+
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Flights and Shipping - Taxable Portion </th>
+                            <td> {{ y1.benefit_classification.taxable_flights_shipping_gbp|floatformat:"2g"}}</td>
+                            <td> {{ y2.benefit_classification.taxable_flights_shipping_gbp|floatformat:"2g"}}</td>
+
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">Temporary Accommodation - Exempt Portion </th>
+                            <td> {{ y1.benefit_classification.exempt_temporary_accommodation_gbp|floatformat:"2g"}} </td>
+                            <td> {{ y2.benefit_classification.exempt_temporary_accommodation_gbp|floatformat:"2g"}} </td>
+
+                        </tr>
+                        <tr>
+                            <th scope="row"> Temporary Accommodation - Taxable Portion </th>
+                            <td> {{ y1.benefit_classification.taxable_temporary_accommodation_gbp|floatformat:"2g"}}</td>
+                            <td> {{ y2.benefit_classification.taxable_temporary_accommodation_gbp|floatformat:"2g"}}</td>
+
+                        </tr>
+                    </tbody>
+                    </table>
+
+
+            </div>
+
+            {% endwith %}
+
+            <!-- Assumptions and limitations -->
+             <div class="assumptions-section">
+                <h3> Calculation Assumptions and Limitations</h3>
+                <ul>
+                    <li>
+                        The assignment lasts two years, from 6 April 2026 to 5 April 2028.
+                    </li>
+                    <li>
+                        Annual salary, annual bonus and monthly housing costs remain constant throughout the assignment.
+
+                    </li>
+                    <li>
+                        Relocation allowance, flights and shipping, and temporary accomodation apply only to Year 1.
+
+                    </li>
+                    <li>
+                        The exchange rate remains fixed at 
+                        {{ result.exchange_rate|floatformat:"4"}}
+                        CHF per GBP throughout the assignment.
+                    </li>
+                    <li>
+                        UK National Insurance contributions are excluded under the assumed continued Swiss coverage.
+
+                    </li>
+                    <li>
+                        The Swiss contribution model uses the assumed Zurich family allowance contribution rate.
+
+                    </li>
+                    <li>
+                        Hypothetical Swiss income tax is estimated using the implemented tax rates and deduction assumptions.
+
+                    </li>
+                    <li>
+                        UK income tax gross-up follows the presribed calculation methodology. Additional UK tax effects arising from employer-funded employee social security contributions are not included.
+                    </li>
+                    <li>
+                        Additional employer-specific pension, insurance, administrative and imigration costs are excluded from the financial estimate.
+
+                    </li>
+                    <li>
+                        Continued Swiss social security coverag is assumed, subject to eligibility and a valid A1 certificate.
+                    </li>
+                    <li>
+                        The model applies the implemented tax and contributions rates to both assignment years.
+                    </li>
+                </ul>
+                <P>
+                    This calculation provides an indicative estimate and should not be treated as professional tax, payroll or imigration advice.
+                </P>
+
+             </div>
+
+        
+    </section>
     {% endif %}
 
         </section>

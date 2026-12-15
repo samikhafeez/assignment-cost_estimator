@@ -69,7 +69,7 @@ class AssignmentCostForm(forms.Form):
     flights_shipping = forms.DecimalField(
         label="Flights and shipping (GBP)",
         min_value=Decimal("0"),
-        max_digits=2,
+        max_digits=12,
         decimal_places=2,
         initial=Decimal("6000"),
         help_text="One_off relocation expenses in the first year",
