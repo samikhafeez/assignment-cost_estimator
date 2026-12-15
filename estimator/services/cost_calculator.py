@@ -1,5 +1,10 @@
 from decimal import Decimal
-from .currency import chf_to_gbp
+from .currency import chf_to_gbp, gbp_to_chf
+from .actual_social_security import calculate_actual_social_security
+
+SOCIAL_SECURITY_TOLERANCE = Decimal("0.000001")
+MAX_SOCIAL_SECURITY_ITERATIONS = 100
+
 
 def calculate_home_remuneration(
         annual_salary: Decimal,
@@ -67,3 +72,152 @@ def calculate_assignment_benefits(
         "temporary_accommodation_gbp": accommodation_gbp,
         "total_benefits_gbp": total_benefits,
     }
+
+def calculate_contributory_earnings(
+        net_home_pay_chf: Decimal,
+        benefits: dict,
+        grossed_up_tax_gbp: Decimal,
+        exchange_rate: Decimal,
+) -> Decimal:
+    # Retrive contributory assignment benefits
+
+    housing_gbp = benefits["housing_gbp"]
+
+    relocation_gbp = benefits["relocation_allowance_gbp"]
+
+    # Validate monetary inputs
+
+    for amount in (
+        net_home_pay_chf,
+        housing_gbp,
+        relocation_gbp,
+        grossed_up_tax_gbp,
+    ):
+        if not amount.is_finite() or amount < 0:
+            raise ValueError(
+                "Amounts must be finite and non-negative"
+            )
+    # Validate exchange rate 
+
+    if (
+        not exchange_rate.is_finite()
+        or exchange_rate <= 0
+    ):
+        raise ValueError(
+            "Exchange rate must be finite and positive"
+        )
+
+    # Convert GBP amounts into CHF
+
+    housing_chf = gbp_to_chf(
+        housing_gbp,
+        exchange_rate,
+    )
+
+    relocation_chf= gbp_to_chf(
+        relocation_gbp,
+        exchange_rate,
+    )
+
+    grossed_up_tax_chf = gbp_to_chf(
+        grossed_up_tax_gbp,
+        exchange_rate,
+
+    )
+
+    # Calculate initial contributory earnings
+
+    contributory_earnings_chf = (
+        net_home_pay_chf
+        + housing_chf
+        + relocation_chf
+        + grossed_up_tax_chf
+    )
+
+    return contributory_earnings_chf
+
+def calculate_social_security_gross_up(
+        initial_contributory_earnings_chf: Decimal,
+        exchange_rate: Decimal,
+) -> dict:
+    if (
+        not initial_contributory_earnings_chf.is_finite()
+        or initial_contributory_earnings_chf < 0
+    ):
+        raise ValueError(
+            "Contributory earnings must be finite and non-negative."
+    
+        )
+    # Validate exchange rate
+
+    if (
+        not exchange_rate.is_finite()
+        or exchange_rate <= 0
+    ): 
+        raise ValueError(
+            "Exchange rate must be finite and positive."
+        )
+    # Initialise estimated employee contributions 
+
+    estimated_contributions = Decimal("0")
+
+    # Iteratively calculate employee contributions 
+
+    for iteration in range(
+        1, MAX_SOCIAL_SECURITY_ITERATIONS + 1
+    ):
+        contributory_earnings = (
+            initial_contributory_earnings_chf
+            + estimated_contributions
+        )
+
+        social_security_result = (
+            calculate_actual_social_security(
+                contributory_earnings,
+                exchange_rate,
+            )
+        )
+        new_contributions = social_security_result[
+            "employee_contributions_chf"
+        ]
+
+        difference = abs(
+            new_contributions - estimated_contributions
+        )
+
+        # Check whether convergence has been achieved 
+
+        if difference <= SOCIAL_SECURITY_TOLERANCE:
+
+            final_contributory_earnings = (
+                initial_contributory_earnings_chf
+                + new_contributions
+            )
+
+            final_result = calculate_actual_social_security(
+                final_contributory_earnings,
+                exchange_rate,
+            )
+
+            return {
+                "initial_contributory_earnings_chf": (
+                    initial_contributory_earnings_chf
+                ),
+                "final_contributory_earnings_chf": (
+                    final_contributory_earnings
+                ),
+                "iterations": iteration,
+                "converged": True,
+                "social_security_breakdown": final_result,
+
+            }
+        # Update estimated contributions 
+
+        estimated_contributions = new_contributions
+
+    # Handle failure to converge
+
+    raise RuntimeError(
+        "Social security gross-up failed to converge within "
+        f" {MAX_SOCIAL_SECURITY_ITERATIONS} interations."
+    )
