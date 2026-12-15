@@ -450,3 +450,135 @@ p {
         padding: 16px;
     }
 }
+/* Immigration route summary */
+
+.immigration-summary {
+    background-color: #dff2e1;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.immigration-summary h3 {
+    margin-top: 0;
+    color: #2e7d32;
+}
+
+.visa-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b4332;
+    margin: 12px 0;
+}
+
+.eligibility-note {
+    font-size: 14px;
+    color: #52705e;
+}
+/* Immigration requirements grid */
+
+.immigration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.immigration-card {
+    background-color: #f6fbf6;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.immigration-card h3 {
+    color: #1b4332;
+    margin-top: 0;
+}
+
+.immigration-card p,
+.immigration-card li {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.immigration-card ul {
+    padding-left: 20px;
+}
+/* Immigration costs and processing times */
+
+.immigration-costs,
+.processing-times {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #c8e6c9;
+}
+
+#immigration .results-table td {
+    text-align: left;
+    white-space: normal;
+    line-height: 1.5;
+}
+
+#immigration .results-table th {
+    white-space: normal;
+}
+/* Official regulatory source links */
+
+.source-links {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.source-links:empty {
+    display: none;
+}
+
+.source-links a {
+    color: #2e7d32;
+    text-decoration: underline;
+}
+
+.source-links a:hover {
+    color: #1b4332;
+}
+
+.source-links a:focus-visible {
+    outline: 2px solid #2e7d32;
+    outline-offset: 3px;
+}
+
+.source-links ul {
+    padding-left: 20px;
+}
+/* Immigration mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .immigration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .immigration-summary {
+        padding: 16px;
+    }
+
+    .immigration-card {
+        padding: 16px;
+    }
+
+    .visa-name {
+        font-size: 22px;
+    }
+
+    .immigration-costs,
+    .processing-times {
+        margin-top: 24px;
+        padding-top: 16px;
+    }
+
+}
