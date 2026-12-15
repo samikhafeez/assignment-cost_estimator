@@ -1,3 +1,5 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -5,21 +7,207 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>International Assignment Cost Estimator</title>
+
+    <link rel="stylesheet" href="{% static 'estimator/css/style.css' %}">
+    <script src="{% static 'estimator/js/main.js' %}" defer></script>
 </head>
 
 <body>
 
-    <h1>International Assignment Cost Estimator</h1>
+    <main class="container">
+
+        <header>
+            <h1>International Assignment Cost Estimator</h1>
+
+            <p>
+                Estimate the financial costs and immigration requirements
+                associated with international employee assignments.
+            </p>
+
+            <p>
+                Zurich, Switzerland to London, United Kingdom
+            </p>
+        </header>
+
+        <nav class="tabs" aria-label="Estimator navigation">
+
+            <button type="button" class="tab-button active"
+                    data-target="cost-estimate" aria-pressed="true">
+                Cost Estimate
+            </button>
+
+            <button type="button" class="tab-button"
+                    data-target="immigration" aria-pressed="false">
+                Immigration
+            </button>
+
+        </nav>
+
+        
+        <section id="cost-estimate" class="tab-content">
+
+    <h2>Assignment Cost Estimate</h2>
 
     <p>
-        Estimate the financial costs and immigration requirements
-        associated with international employee assignments.
+        Enter the assignment details to calculate the estimated
+        total employer cost.
     </p>
 
-    <p>
-        This application covers a two-year employee assignment
-        from Zurich, Switzerland, to London, United Kingdom.
-    </p>
+    <form method="post" class="assignment-form">
+
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="error-message" role="alert">
+                Please correct the highlighted errors below.
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- Assignment details -->
+
+        <fieldset>
+
+            <legend>Assignment Details</legend>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    {{ form.home_country.as_field_group }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.host_country.as_field_group }}
+                </div>
+
+                <div class="form-group">
+                    <span class="field-label">
+                        Assignment start date
+                    </span>
+                    <p class="fixed-value">6 April 2026</p>
+                </div>
+
+                <div class="form-group">
+                    <span class="field-label">
+                        Assignment end date
+                    </span>
+                    <p class="fixed-value">5 April 2028</p>
+                </div>
+
+            </div>
+
+        </fieldset>
+
+        <!-- Home remuneration -->
+
+        <fieldset>
+
+            <legend>Home Remuneration</legend>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    {{ form.annual_salary.as_field_group }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.annual_bonus.as_field_group }}
+                </div>
+
+            </div>
+
+        </fieldset>
+
+        <!-- Assignment benefits -->
+
+        <fieldset>
+
+            <legend>Assignment Benefits</legend>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    {{ form.monthly_housing.as_field_group }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.relocation_allowance.as_field_group }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.flights_shipping.as_field_group }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.temporary_accommodation.as_field_group }}
+                </div>
+
+            </div>
+
+        </fieldset>
+
+        <!-- Exchange rate -->
+
+        <fieldset>
+
+            <legend>Currency Conversion</legend>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    {{ form.exchange_rate.as_field_group }}
+                </div>
+
+            </div>
+
+        </fieldset>
+
+        <button type="submit" class="calculate-button">
+            Calculate Assignment Cost
+        </button>
+
+    </form>
+
+    {% if validated %}
+
+        <div class="success-message" role="status">
+
+            <h3>Assignment Details Validated</h3>
+
+            <p>
+                All financial inputs have passed validation.
+                The calculation engine has not yet been connected.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+        </section>
+
+
+        <section id="immigration" class="tab-content" hidden>
+
+            <h2>Immigration Requirements</h2>
+
+            <p>
+                Review the immigration requirements associated with
+                the international assignment.
+            </p>
+
+            <h3>Work Permit Requirements</h3>
+
+            <h3>Business Visitor Requirements</h3>
+
+            <h3>Passport Requirements</h3>
+
+            <h3>Employer Obligations</h3>
+
+            <h3>Costs and Processing Times</h3>
+
+        </section>
+
+    </main>
 
 </body>
 

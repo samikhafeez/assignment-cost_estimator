@@ -1,0 +1,250 @@
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fa;
+    color: #333333;
+    margin: 0;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 32px;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    color: #1f2937;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 18px;
+    color: #374151;
+}
+
+p {
+    font-size: 16px;
+    color: #4b5563;
+    margin-bottom: 15px;
+}
+
+/* Navigation */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 30px;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.tab-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #e5e7eb;
+    color: #374151;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+}
+
+.tab-button:hover {
+    background-color: #d1d5db;
+}
+
+.tab-button.active {
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+/* Content sections */
+
+.tab-content {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #d1d5db;
+    border-radius: 0 0 6px 6px;
+    margin-bottom: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .tab-button {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .tab-content {
+        padding: 15px;
+    }
+}
+
+/* Assignment financial form */
+
+.assignment-form {
+    margin-top: 25px;
+}
+
+.assignment-form fieldset {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 0 0 25px;
+    min-width: 0;
+}
+
+.assignment-form legend {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    padding: 0 8px;
+}
+
+/* Form layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Field labels */
+
+.form-group label,
+.field-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* Input elements */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1f2937;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.fixed-value {
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+/* Django help text */
+
+.helptext {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+/* Submit button */
+
+.calculate-button {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 13px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.calculate-button:hover {
+    background-color: #374151;
+}
+
+/* Validation messages */
+
+.success-message {
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+.error-message {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.errorlist {
+    color: #b91c1c;
+    font-size: 13px;
+    padding-left: 20px;
+    margin: 5px 0;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+/* Mobile form layout */
+
+@media (max-width: 600px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .assignment-form fieldset {
+        padding: 12px;
+    }
+
+    .calculate-button {
+        width: 100%;
+    }
+}
+
