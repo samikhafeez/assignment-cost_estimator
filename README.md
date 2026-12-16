@@ -1,3 +1,4 @@
+
 # International Assignment Cost Estimator
 
 A Django-based web application developed for The Cozm technical assessment
@@ -32,7 +33,8 @@ United Kingdom.
 
 ## Technology Stack
 
-- Python 3.14.5
+- Python 3.14.5 (development environment)
+- Python 3.13.18 (independently verified clean installation)
 - Django 5.2.20
 - HTML5, CSS3 and vanilla JavaScript
 - Django Template Language
@@ -159,9 +161,10 @@ Select Calculate Assignment Cost using the default inputs.
 | Actual Swiss employer contributions (CHF) | 21,195.47 | 20,468.06 |
 | UK National Insurance (GBP) | 0.00 | 0.00 |
 
-Calculations retain numerical precision until presentation.
-Individually rounded annual costs may therefore differ from the
-combined displayed cost by £0.01.
+Calculations retain Decimal precision except where statutory or
+documented modelling rounding rules apply. Final displayed monetary
+amounts are rounded to two decimal places. Individually rounded annual
+costs may therefore differ from the combined displayed cost by £0.01.
 
 ## Application Architecture
 
@@ -318,6 +321,18 @@ calculation sections.
 
 The application contains 48 automated test methods.
 
+All 48 automated tests passed following the application corrections
+(committed as `9e4cbbc`) on 16 December 2026.
+
+The independent pre-submission audit of commit `94d1de4` also
+completed 25 additional exploratory boundary and malformed-input
+checks without a server error. These checks are separate from the
+automated repository test suite.
+
+Clean installation was verified in that audit on Linux using
+Python 3.13.18. The developer also reported a successful clean
+installation on macOS using Python 3.14.5.
+
 Activate the virtual environment and configure DJANGO_SECRET_KEY
 before running the tests.
 
@@ -361,7 +376,12 @@ OK
 The application contains official references alongside its
 financial calculations and immigration requirements.
 
-The Cost Estimate tab includes 38 financial references.
+The Cost Estimate tab includes 41 financial references.
+The Immigration tab includes 32 reference links, representing
+26 unique references.
+
+The application contains 65 unique official regulatory references
+across both tabs.
 
 Principal sources include:
 
@@ -393,6 +413,13 @@ on 16 December 2026.
 - One-off relocation costs apply only to Year 1.
 - The hypothetical Swiss calculation uses 2026 Zurich City
   tax parameters for both assignment years.
+- The employee is assumed to be UK tax resident in both
+  assignment years and to cease Swiss tax residence,
+  as specified in the candidate pack.
+- UK 2026/27 income tax rates and allowances are applied
+  to both assignment years.
+- No alternative UK National Insurance calculation is
+  implemented if Swiss social security coverage does not apply.
 - The assumed Swiss tax profile is single, aged 35, with no
   children, religious affiliation or taxable wealth.
 - Swiss pension and accident insurance deductions are estimated
@@ -405,8 +432,16 @@ on 16 December 2026.
   using annual assignment periods.
 - The Swiss family allowance contribution assumes membership
   of the specified SVA Zurich compensation fund.
-- Swiss benefits in kind may require different contributory
-  wage and gross-up treatment in practice.
+- The model includes employer-provided housing in the recursive
+  Swiss social security gross-up. Swiss wage guidance (WML
+  paragraphs 2094–2095) distinguishes benefits in kind from
+  net-to-gross conversion.
+
+  For the default scenario, treating housing separately under
+  the alternative contribution assumptions produces an indicative
+  combined employer cost of £599,374.86, approximately £468.44
+  below the baseline estimate, subject to the applicable contribution
+  arrangements.
 - Additional UK tax arising from absorbed Swiss employee
   social security contributions is excluded.
 - Employer-specific pension, insurance and administrative
@@ -455,9 +490,15 @@ Additional documentation is available in the docs/ directory:
 
 ## AI Tool Usage
 
-ChatGPT was used to research Swiss and UK taxation,
-international social security, immigration requirements,
-regulatory sources and financial calculation methodology.
+## AI Tool Usage
+
+ChatGPT was used to research Swiss and UK taxation, international social security, immigration requirements, regulatory sources and financial calculation methodology.
+
+The application was primarily developed by me, with ChatGPT providing assistance with code suggestions, refinement, debugging and automated testing. The implementation was manually performed, reviewed, adapted and tested throughout development by me.
+
+The technical project documentation was created with assistance from ChatGPT.
+
+Claude was used for regulatory research, research verification, independent technical and regulatory audits, and refinement of the supporting project documentation.
 
 ## Demonstration Video
 
