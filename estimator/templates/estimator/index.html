@@ -210,7 +210,7 @@
                     <div class="result-card">
                         <h3> Additional Assignment Cost</h3>
                         <p class="result-value">
-                            £ {{result.additional_assignment_cost_gbp|floatformat:"2g"}}
+                            £{{result.additional_assignment_cost_gbp|floatformat:"2g"}}
 
                         </p>
 
@@ -469,10 +469,16 @@
             </p>
 
             <p>
-                The coordinated salary calculation applies where
-                the pension entry conditions are satisfied.
-                Actual pension and accident insurance deductions
-                depend on the employer's arrangements.
+                            Where annual gross home remuneration does not exceed
+            CHF 22,680, the model assumes no occupational pension
+            contribution.
+
+            Where annual gross home remuneration exceeds CHF 22,680,
+            the estimated occupational pension contribution is calculated
+            using the coordinated salary and excess salary formulas above.
+
+            Actual pension and accident insurance deductions depend
+            on the employer's insurance arrangements and pension scheme.
             </p>
 
             <h5>Net Salary for Tax Purposes</h5>
@@ -511,10 +517,23 @@
             </p>
 
             <p>
-                Under the default pension-contributing profile,
-                the model uses federal and Zurich insurance
-                deduction limits of CHF 1,800 and CHF 2,900
-                respectively.
+                            The model applies different insurance deduction limits
+                depending on whether an occupational pension contribution
+                is calculated.
+
+                Where an occupational pension contribution applies:
+
+                Federal Insurance Deduction = CHF 1,800
+                Zurich Insurance Deduction = CHF 2,900
+
+                Where no occupational pension contribution applies:
+
+                Federal Insurance Deduction = CHF 2,700
+                Zurich Insurance Deduction = CHF 4,350
+
+                These limits assume sufficient eligible insurance premiums
+                and satisfaction of the applicable pension contribution
+                conditions. No additional pillar 3a contributions are assumed.
             </p>
 
             <p class="formula-equation">
@@ -523,12 +542,21 @@
             </p>
 
             <h5>Federal Income Tax</h5>
+            <p class="formula-equation">
+                Below CHF 18,500:
+Federal         Income Tax = CHF 0
+            </p>
 
             <p class="formula-equation">
+                From CHF 18,500 to CHF 793,900 inclusive:
                 Federal Income Tax =
                 Applicable Tariff Base Tax +
                 [(Taxable Income − Band Threshold) ÷ 100]
                 × Tax per Additional CHF 100
+            </p>
+            <p class="formula-equation">
+                Above CHF 793,900:
+Federal Income Tax = Federal Taxable Income × 11.5%
             </p>
 
             <p>
@@ -538,12 +566,20 @@
                 before the model's whole-franc component rounding.
             </p>
 
+
             <h5>Zurich Basic Income Tax</h5>
 
             <p class="formula-equation">
                 Zurich Basic Tax =
                 Sum of Taxable Income in Each Band
                 × Corresponding Marginal Rate
+            </p>
+            <p>
+            The Zurich basic income tax calculation applies progressive
+            marginal rates to the applicable taxable income bands.
+
+            Taxable income exceeding CHF 266,700 is subject to the
+            model's highest marginal rate of 13%.
             </p>
 
             <h5>Cantonal and Communal Income Tax</h5>
@@ -731,9 +767,15 @@
             </p>
 
             <p>
-                The assessment includes the full housing amount
-                in its recursive gross-up. Actual benefits in kind
-                may require different treatment.
+            The implemented model includes the full housing amount
+            in its recursive gross-up.
+
+                Under WML paragraphs 2094–2095, benefits in kind are
+                excluded from net-to-gross conversion while remaining
+                subject to applicable contributions.
+
+                The financial implications of this modelling limitation
+                are explained in the assumptions section below.
             </p>
 
         </div>
@@ -1105,9 +1147,9 @@
             </li>
 
             <li>
-                <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim31815"
+                <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32129"
                    target="_blank" rel="noopener noreferrer">
-                    HMRC — Lodging during business travel
+                    HMRC — Temporary workplace and overseas secondment examples
                 </a>
             </li>
         </ul>
@@ -1403,6 +1445,17 @@
                     protected net home remuneration under the implemented
                     assignment methodology.
                 </p>
+                <p class="calculation-note">
+                Federal income tax is initially calculated using the applicable
+                federal tariff and rounded down to CHF 0.05.
+
+                The model subsequently rounds each final Swiss income tax
+                component to the nearest whole Swiss franc.
+
+                For the default assignment scenario, the federal tariff
+                produces CHF 6,734.55, which is rounded to CHF 6,735
+                for inclusion in the hypothetical Swiss income tax calculation.
+                </p>
                 <div class="financial-references">
     <h4>Official References</h4>
 
@@ -1641,19 +1694,38 @@
         <li>
             <a href="https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions"
                target="_blank" rel="noopener noreferrer">
-                HMRC — PAYE and employer-funded income tax
+                HMRC — Employer guidance on PAYE and National Insurance
             </a>
         </li>
+        <li>
+            <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim07700"
+               target="_blank" rel="noopener noreferrer">
+               HMRC — Tax-free remuneration and grossing up (EIM07700)
+            </a>
+        </li>
+        <li>
+            <a href="https://www.gov.uk/hmrc-internal-manuals/paye-manual/paye81740"
+               target="_blank" rel="noopener noreferrer">
+               HMRC — International employment tax equalisation (PAYE81740)
+            </a>
+        </li>
+        
     </ul>
 
     <details class="additional-references">
-        <summary>Additional regulatory references (1)</summary>
+        <summary>Additional regulatory references (2)</summary>
 
         <ul class="reference-list">
             <li>
                 <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32671"
                    target="_blank" rel="noopener noreferrer">
                     HMRC — Foreign employee social insurance contributions
+                </a>
+            </li>
+            <li>
+                <a href="https://www.gov.uk/government/publications/tax-equalisation-hs212-self-assessment-helpsheet"
+                   target="_blank" rel="noopener noreferrer">
+                HMRC — Tax equalisation helpsheet (HS212)
                 </a>
             </li>
         </ul>
@@ -1822,7 +1894,8 @@
         <li>
             <a href="https://sozialversicherungen.admin.ch/de/d/6944"
                target="_blank" rel="noopener noreferrer">
-                BSV — Swiss contributory wage and gross-up rules by effective date
+                BSV — Swiss contributory wage and gross-up rules
+(WML paragraphs 2094–2095)
             </a>
         </li>
 
@@ -2086,6 +2159,11 @@
             No other taxable income or personal tax adjustments
             are assumed.
         </li>
+        <li>
+            The employee is assumed to be UK tax resident in both
+            assignment years and to cease Swiss tax residence,
+            as specified in the candidate pack.
+        </li>
 
         <li>
             UK income tax gross-up follows the prescribed assessment
@@ -2187,13 +2265,24 @@
         </li>
 
         <li>
-            Under Swiss wage guidance, benefits provided in kind
-            may remain contributory while being excluded from
-            recursive gross-up treatment.
-            The assessment includes the full housing amount in
-            the recursive calculation.
-            Actual treatment should be confirmed with the relevant
-            Swiss compensation fund.
+            Under Swiss contributory wage guidance, WML paragraphs
+            2094–2095, benefits in kind are excluded from net-to-gross
+            conversion while remaining subject to applicable social
+            security contributions.
+
+            The implemented assessment model includes the full housing
+            amount in the recursive gross-up, representing a simplifying
+            assumption that differs from the treatment of remuneration
+            provided in kind.
+
+            Under the default assignment scenario, treating housing
+            separately would reduce the estimated employer cost by
+            approximately £234.22 per year, or £468.44 over both years,
+            producing an indicative combined cost of £599,374.86.
+
+            Actual treatment depends on housing valuation and employee
+            contribution arrangements and should be confirmed with
+            the relevant Swiss compensation fund.
         </li>
 
         <li>
@@ -2418,13 +2507,29 @@
 
                     </p>
                     <p>
-                        The employee appears to satisfy the general salary threshold. However, the occupation code,
-                        working hours, qualifying salary and sponsor licence status must be confirmed.
+                       The employee appears to satisfy the general salary threshold
+                        based on the default basic salary.
+
+                        The annual bonus and accommodation provided as a benefit
+                        in kind are excluded from the qualifying salary calculation
+                        for this scenario.
+
+                        The occupation code, working hours, applicable going rate,
+                        qualifying salary and sponsor licence status must still
+                        be confirmed.
                     </p>
                     <p>
-                        The proposed two-year assignment appears compatible with this route, subject to the applicable
-                        maximum stay and previous relevant immigration permission. This route does not directly lead to
-                        settlement.
+                        The maximum cumulative stay under the Senior or Specialist
+                        Worker route is generally five years in any six-year period
+                        for workers earning less than £73,900 annually, or nine
+                        years in any ten-year period for workers earning £73,900
+                        or more annually.
+
+                        The proposed two-year assignment appears compatible with
+                        these limits, subject to the employee's previous relevant
+                        immigration permission.
+
+                        This route does not directly lead to settlement.
                     </p>
                     <div class="source-links">
                         <h4> Official Sources</h4>
@@ -2458,6 +2563,11 @@
                                     target="_blank" rel="noopener noreferrer">
                                     Archived Immigration Rules - 2 April 2026
                                 </a>
+                            </li>
+                            <li>
+                                <a href="https://www.gov.uk/government/publications/sponsor-a-global-business-mobility-worker/workers-and-temporary-workers-sponsor-a-global-business-mobility-worker-accessible"
+                                    target="_blank" rel="noopener noreferrer">
+                                Home Office — Global Business Mobility qualifying salary guidance </a>
                             </li>
                         </ul>
                         <!-- Official sources-->
@@ -2587,10 +2697,13 @@
 
                     </p>
                     <p>
-                        Additional documentation, including tuberculosis
-                        testing evidence, may be required depending on
-                        the employee's residence history and individual
-                        circumstances.
+                        A tuberculosis test is not normally required where the
+                        employee's relevant residence history is limited to
+                        Switzerland.
+
+                        Testing may be required where the employee has lived in
+                        a listed country for six months or more and was resident
+                        in a listed country within the preceding six months.
                     </p>
 
 
@@ -2836,9 +2949,12 @@
 
                 <p>
                     The actual surcharge depends on the chargeable period of
-                    immigration permission. An eligible employee with a
-                    registered Swiss S1 certificate may qualify for a full
-                    or partial refund.
+                    immigration permission and must be confirmed using the
+                    official Immigration Health Surcharge calculation service
+                    at the time of application.
+
+                    An eligible employee with a registered Swiss S1 certificate
+                    may qualify for a full or partial refund.
                 </p>
 
                 <!-- Immigration Skills Charge explanation -->
@@ -3464,7 +3580,7 @@
                         The UK subsidiary's sponsor licence status and employer size have not been confirmed.
                     </li>
                     <li>
-                        Immigration fees must be assessed against thier applicable effective dates.
+                        Immigration fees must be assessed against their applicable effective dates.
                     </li>
                     <li>
                         Final immigration eligibility depends on the employee and employer satisfying the relevant
