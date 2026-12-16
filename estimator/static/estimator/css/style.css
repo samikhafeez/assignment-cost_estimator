@@ -453,8 +453,8 @@ p {
 /* Immigration route summary */
 
 .immigration-summary {
-    background-color: #dff2e1;
-    border: 1px solid #a5d6a7;
+    background-color: #172b4d;
+    border: 1px solid #172b4d;
     border-radius: 8px;
     padding: 24px;
     margin: 24px 0;
@@ -462,19 +462,22 @@ p {
 
 .immigration-summary h3 {
     margin-top: 0;
-    color: #2e7d32;
+    color: #ffffff ;
+}
+.immigration-summary p {
+    color: #e2e8f0;
 }
 
 .visa-name {
     font-size: 26px;
     font-weight: 700;
-    color: #1b4332;
+    color: #ffffff ;
     margin: 12px 0;
 }
 
 .eligibility-note {
     font-size: 14px;
-    color: #52705e;
+    color: #e2e8f0;
 }
 /* Immigration requirements grid */
 
@@ -486,15 +489,15 @@ p {
 }
 
 .immigration-card {
-    background-color: #f6fbf6;
-    border: 1px solid #c8e6c9;
+    background-color: #f8fafc;
+    border: 1px solid #dbe2ea;
     border-radius: 8px;
     padding: 20px;
     min-width: 0;
 }
 
 .immigration-card h3 {
-    color: #1b4332;
+    color: #172b4d;
     margin-top: 0;
 }
 
@@ -513,7 +516,7 @@ p {
 .processing-times {
     margin-top: 32px;
     padding-top: 24px;
-    border-top: 1px solid #c8e6c9;
+    border-top: 1px solid #dbe2ea;
 }
 
 #immigration .results-table td {
@@ -539,16 +542,16 @@ p {
 }
 
 .source-links a {
-    color: #2e7d32;
+    color: #1d4ed8;
     text-decoration: underline;
 }
 
 .source-links a:hover {
-    color: #1b4332;
+    color: #172b4d;
 }
 
 .source-links a:focus-visible {
-    outline: 2px solid #2e7d32;
+    outline: 2px solid #1d4ed8;
     outline-offset: 3px;
 }
 
@@ -583,7 +586,7 @@ p {
 
 }
 .immigration-card h4 {
-    color: #1b4332;
+    color: #172b4d;
     font-size: 15px;
     margin-top: 20px;
     margin-bottom: 8px;
@@ -594,7 +597,305 @@ p {
 }
 
 .immigration-card .source-links {
-    border-top: 1px solid #c8e6c9;
+    border-top: 1px solid #dbe2ea;
     padding-top: 12px;
     margin-top: 20px;
+}
+/* ========================================
+   Financial References
+   ======================================== */
+
+.financial-references {
+    margin: 18px 0 30px;
+    padding: 16px 18px;
+    background-color: #f8fafc;
+    border: 1px solid #dce3eb;
+    border-left: 3px solid #2563eb;
+    border-radius: 6px;
+}
+
+.financial-references h4 {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.financial-references .reference-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.financial-references .reference-list li {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.financial-references a {
+    color: #1d4ed8;
+    font-size: 0.875rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.financial-references a:hover {
+    text-decoration: underline;
+}
+
+.financial-references a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Expandable supporting references */
+
+.financial-references .additional-references {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #dce3eb;
+}
+
+.financial-references .additional-references summary {
+    cursor: pointer;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.financial-references .additional-references summary:hover {
+    color: #1d4ed8;
+}
+
+.financial-references .additional-references summary:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.financial-references .additional-references[open] summary {
+    margin-bottom: 12px;
+}
+
+.financial-references .additional-references .reference-list {
+    margin-top: 8px;
+}
+
+.financial-references .reference-note {
+    margin: 14px 0 0;
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   Expanded Assumptions and Limitations
+   ======================================== */
+
+.assumptions-section h4 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.assumptions-section > ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.assumptions-section > ul > li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.assumptions-section .calculation-note {
+    margin-top: 20px;
+    padding: 14px;
+    border-left: 3px solid #64748b;
+    background-color: #f1f5f9;
+    border-radius: 4px;
+    line-height: 1.6;
+}
+
+/* Responsive financial references */
+
+@media (max-width: 600px) {
+
+    .financial-references {
+        padding: 12px 14px;
+        margin-bottom: 24px;
+    }
+
+    .financial-references .reference-list {
+        padding-left: 16px;
+    }
+
+    .assumptions-section > ul {
+        padding-left: 18px;
+    }
+
+    .assumptions-section h4 {
+        font-size: 0.95rem;
+    }
+}
+/* ========================================
+   Calculation Formulas and Methodology
+   ======================================== */
+
+.formula-panel {
+    margin: 24px 0 32px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    overflow: hidden;
+}
+
+/* Expandable panel button */
+
+.formula-panel > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    background-color: #172b4d;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+}
+
+.formula-panel > summary::-webkit-details-marker {
+    display: none;
+}
+
+.formula-panel > summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    flex-shrink: 0;
+}
+
+.formula-panel[open] > summary::after {
+    content: "−";
+}
+
+.formula-panel > summary:hover {
+    background-color: #263f65;
+}
+
+.formula-panel > summary:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -4px;
+}
+
+/* Change button text when expanded */
+
+.formula-panel .formula-hide {
+    display: none;
+}
+
+.formula-panel[open] .formula-show {
+    display: none;
+}
+
+.formula-panel[open] .formula-hide {
+    display: inline;
+}
+
+/* Formula panel content */
+
+.formula-content {
+    padding: 24px;
+}
+
+.formula-content > h3 {
+    color: #172b4d;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.formula-content p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.formula-group {
+    margin: 20px 0;
+    padding: 18px;
+    background-color: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+}
+
+.formula-group h4 {
+    margin: 0 0 16px;
+    color: #172b4d;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.formula-group h5 {
+    margin: 20px 0 10px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.formula-group ul {
+    padding-left: 20px;
+}
+
+.formula-group li {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+/* Individual equations */
+
+.formula-content .formula-equation {
+    background-color: #e8eef5;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    color: #172b4d;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.formula-content .calculation-note {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .formula-panel > summary {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+
+    .formula-content {
+        padding: 12px;
+    }
+
+    .formula-group {
+        padding: 12px;
+    }
+
+    .formula-content .formula-equation {
+        font-size: 12px;
+        padding: 10px;
+    }
 }

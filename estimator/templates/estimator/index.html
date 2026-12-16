@@ -216,6 +216,659 @@
 
                     </div>
                 </div>
+                <details class="formula-panel">
+
+    <summary>
+        <span class="formula-show">
+            View Calculation Formulas and Methodology
+        </span>
+
+        <span class="formula-hide">
+            Hide Calculation Formulas and Methodology
+        </span>
+    </summary>
+
+    <div class="formula-content">
+
+        <h3>Calculation Formulas and Methodology</h3>
+
+        <p>
+            The following formulas describe the calculation
+            methodology implemented by the assignment cost estimator.
+            All calculations are subject to the regulatory assumptions
+            and limitations documented below.
+        </p>
+
+        <!-- Currency conversion -->
+
+        <div class="formula-group">
+
+            <h4>1. Currency Conversion</h4>
+
+            <p class="formula-equation">
+                Amount (GBP) = Amount (CHF) ÷ Exchange Rate
+            </p>
+
+            <p class="formula-equation">
+                Amount (CHF) = Amount (GBP) × Exchange Rate
+            </p>
+
+            <p>
+                The exchange rate represents the number of Swiss
+                francs equivalent to one British pound.
+            </p>
+
+            <p>
+                Applied exchange rate:
+                {{ result.exchange_rate|floatformat:"4" }}
+                CHF per GBP.
+            </p>
+
+        </div>
+
+        <!-- Home remuneration -->
+
+        <div class="formula-group">
+
+            <h4>2. Gross Home Remuneration</h4>
+
+            <p class="formula-equation">
+                Gross Home Remuneration =
+                Annual Salary + Annual Bonus
+            </p>
+
+            <p class="formula-equation">
+                Combined Gross Home Remuneration =
+                Year 1 Gross Remuneration +
+                Year 2 Gross Remuneration
+            </p>
+
+        </div>
+
+        <!-- Assignment benefits -->
+
+        <div class="formula-group">
+
+            <h4>3. Assignment Benefits</h4>
+
+            <p class="formula-equation">
+                Annual Housing = Monthly Housing × 12
+            </p>
+
+            <p class="formula-equation">
+                Relocation Allowance (GBP) =
+                Relocation Allowance (CHF) ÷ Exchange Rate
+            </p>
+
+            <p class="formula-equation">
+                Total Assignment Benefits =
+                Annual Housing + Relocation Allowance +
+                Flights and Shipping + Temporary Accommodation
+            </p>
+
+            <p>
+                Relocation allowance, flights and shipping,
+                and temporary accommodation apply only to Year 1.
+                Annual housing applies in both assignment years.
+            </p>
+
+        </div>
+
+        <!-- Benefit taxation -->
+
+        <div class="formula-group">
+
+            <h4>4. UK Benefit Tax Classification</h4>
+
+            <p class="formula-equation">
+                Exempt Flights and Shipping =
+                min(Flights and Shipping, £8,000)
+            </p>
+
+            <p class="formula-equation">
+                Remaining Exemption =
+                max(£8,000 − Exempt Flights and Shipping, 0)
+            </p>
+
+            <p class="formula-equation">
+                Exempt Temporary Accommodation =
+                min(Temporary Accommodation, Remaining Exemption)
+            </p>
+
+            <p class="formula-equation">
+                Total Exempt Benefits =
+                Exempt Flights and Shipping +
+                Exempt Temporary Accommodation
+            </p>
+
+            <p class="formula-equation">
+                Taxable Flights and Shipping =
+                Total Flights and Shipping −
+                Exempt Flights and Shipping
+            </p>
+
+            <p class="formula-equation">
+                Taxable Temporary Accommodation =
+                Total Temporary Accommodation −
+                Exempt Temporary Accommodation
+            </p>
+
+            <p class="formula-equation">
+                Taxable Cash = Relocation Cash Allowance
+            </p>
+
+            <p class="formula-equation">
+                Taxable Benefits in Kind =
+                Annual Housing +
+                Taxable Flights and Shipping +
+                Taxable Temporary Accommodation
+            </p>
+
+            <p class="formula-equation">
+                Total Taxable Benefits =
+                Taxable Cash + Taxable Benefits in Kind
+            </p>
+
+            <p>
+                The £8,000 exemption is conditional on qualifying
+                relocation expenditure. Allocating the exemption
+                to flights and shipping first is a modelling convention.
+            </p>
+
+        </div>
+
+        <!-- Hypothetical Swiss social security -->
+
+        <div class="formula-group">
+
+            <h4>5. Hypothetical Swiss Social Security</h4>
+
+            <p>
+                Let G represent annual gross home remuneration in CHF.
+            </p>
+
+            <p class="formula-equation">
+                AHV = G × 4.35%
+            </p>
+
+            <p class="formula-equation">
+                IV = G × 0.70%
+            </p>
+
+            <p class="formula-equation">
+                EO = G × 0.25%
+            </p>
+
+            <p class="formula-equation">
+                ALV Contribution Base = min(G, CHF 148,200)
+            </p>
+
+            <p class="formula-equation">
+                ALV = ALV Contribution Base × 1.10%
+            </p>
+
+            <p class="formula-equation">
+                Hypothetical Swiss Social Security =
+                AHV + IV + EO + ALV
+            </p>
+
+            <p class="formula-equation">
+                Simplified Formula =
+                (G × 5.30%) +
+                (min(G, CHF 148,200) × 1.10%)
+            </p>
+
+            <p>
+                The model approximates the statutory calendar-year
+                ALV ceiling using annual assignment periods.
+            </p>
+
+        </div>
+
+        <!-- Swiss income tax -->
+
+        <div class="formula-group">
+
+            <h4>6. Hypothetical Swiss Income Tax</h4>
+
+            <h5>Accident Insurance Deduction (NBU)</h5>
+
+            <p class="formula-equation">
+                NBU = min(G, CHF 148,200) × 0.40%
+            </p>
+
+            <h5>Occupational Pension Deduction (BVG)</h5>
+
+            <p>
+                The model estimates pension deductions using
+                the age-35 profile and 2026 pension thresholds.
+            </p>
+
+            <ul>
+                <li>Entry threshold: CHF 22,680.</li>
+                <li>Coordination deduction: CHF 26,460.</li>
+                <li>Upper salary threshold: CHF 90,720.</li>
+                <li>Minimum coordinated salary: CHF 3,780.</li>
+                <li>Maximum coordinated salary: CHF 64,260.</li>
+            </ul>
+
+            <p class="formula-equation">
+                Coordinated Salary =
+                min(max(G − CHF 26,460, CHF 3,780),
+                CHF 64,260)
+            </p>
+
+            <p class="formula-equation">
+                Excess Salary = max(G − CHF 90,720, 0)
+            </p>
+
+            <p class="formula-equation">
+                Estimated BVG =
+                [(Coordinated Salary × 10%) +
+                (Excess Salary × 7%)] ÷ 2
+            </p>
+
+            <p>
+                The coordinated salary calculation applies where
+                the pension entry conditions are satisfied.
+                Actual pension and accident insurance deductions
+                depend on the employer's arrangements.
+            </p>
+
+            <h5>Net Salary for Tax Purposes</h5>
+
+            <p class="formula-equation">
+                Net Salary for Tax =
+                Gross Home Remuneration −
+                Hypothetical Social Security − NBU − BVG
+            </p>
+
+            <h5>Professional Expense Deduction</h5>
+
+            <p class="formula-equation">
+                Professional Expenses =
+                min(max(Net Salary for Tax × 3%,
+                CHF 2,000), CHF 4,000)
+            </p>
+
+            <p>
+                Subject to the available income and qualifying
+                expenditure assumptions of the implemented model.
+            </p>
+
+            <h5>Taxable Income</h5>
+
+            <p class="formula-equation">
+                Federal Taxable Income =
+                Net Salary for Tax − Professional Expenses −
+                Federal Insurance Deduction
+            </p>
+
+            <p class="formula-equation">
+                Zurich Taxable Income =
+                Net Salary for Tax − Professional Expenses −
+                Zurich Insurance Deduction
+            </p>
+
+            <p>
+                Under the default pension-contributing profile,
+                the model uses federal and Zurich insurance
+                deduction limits of CHF 1,800 and CHF 2,900
+                respectively.
+            </p>
+
+            <p class="formula-equation">
+                Rounded Taxable Income =
+                floor(max(Taxable Income, 0) ÷ 100) × 100
+            </p>
+
+            <h5>Federal Income Tax</h5>
+
+            <p class="formula-equation">
+                Federal Income Tax =
+                Applicable Tariff Base Tax +
+                [(Taxable Income − Band Threshold) ÷ 100]
+                × Tax per Additional CHF 100
+            </p>
+
+            <p>
+                The applicable 2026 single-person federal tariff
+                determines the threshold, base tax and incremental
+                tax amount. Federal tax is rounded down to CHF 0.05
+                before the model's whole-franc component rounding.
+            </p>
+
+            <h5>Zurich Basic Income Tax</h5>
+
+            <p class="formula-equation">
+                Zurich Basic Tax =
+                Sum of Taxable Income in Each Band
+                × Corresponding Marginal Rate
+            </p>
+
+            <h5>Cantonal and Communal Income Tax</h5>
+
+            <p class="formula-equation">
+                Cantonal Tax = Zurich Basic Tax × 95%
+            </p>
+
+            <p class="formula-equation">
+                Communal Tax = Zurich Basic Tax × 119%
+            </p>
+
+            <p class="formula-equation">
+                Total Hypothetical Swiss Income Tax =
+                Federal Tax + Cantonal Tax + Communal Tax
+            </p>
+
+            <p>
+                The model rounds the individual income tax
+                components to whole Swiss francs before addition.
+                Zurich basic tax is an intermediate calculation
+                and is not charged separately.
+            </p>
+
+        </div>
+
+        <!-- Protected net pay -->
+
+        <div class="formula-group">
+
+            <h4>7. Protected Net Home Remuneration</h4>
+
+            <p class="formula-equation">
+                Protected Net Home Remuneration =
+                Gross Home Remuneration −
+                Hypothetical Swiss Income Tax −
+                Hypothetical Swiss Social Security
+            </p>
+
+            <p>
+                Estimated pension and accident insurance deductions
+                affect hypothetical taxable income but are not
+                separately deducted from protected net remuneration
+                under the implemented assessment methodology.
+            </p>
+
+        </div>
+
+        <!-- UK income tax -->
+
+        <div class="formula-group">
+
+            <h4>8. UK Income Tax</h4>
+
+            <p>
+                Let G represent annual income before personal
+                allowance deductions, expressed in GBP.
+            </p>
+
+            <h5>Personal Allowance</h5>
+
+            <p class="formula-equation">
+                Personal Allowance =
+                max(0, £12,570 −
+                max(G − £100,000, 0) ÷ 2)
+            </p>
+
+            <p class="formula-equation">
+                Taxable Income (X) =
+                max(G − Personal Allowance, 0)
+            </p>
+
+            <h5>Progressive Income Tax</h5>
+
+            <p class="formula-equation">
+                Basic Rate Tax =
+                min(X, £37,700) × 20%
+            </p>
+
+            <p class="formula-equation">
+                Higher Rate Tax =
+                min(max(X − £37,700, 0), £87,440) × 40%
+            </p>
+
+            <p class="formula-equation">
+                Additional Rate Tax =
+                max(X − £125,140, 0) × 45%
+            </p>
+
+            <p class="formula-equation">
+                Total UK Income Tax =
+                Basic Rate Tax + Higher Rate Tax +
+                Additional Rate Tax
+            </p>
+
+        </div>
+
+        <!-- UK gross-up -->
+
+        <div class="formula-group">
+
+            <h4>9. UK Income Tax Gross-up</h4>
+
+            <p class="formula-equation">
+                Income Before Gross-up (I) =
+                Protected Net Home Remuneration (GBP) +
+                Taxable Assignment Benefits
+            </p>
+
+            <p class="formula-equation">
+                Grossed-up Tax = UKTax(I + Grossed-up Tax)
+            </p>
+
+            <p>
+                Employer-funded UK income tax creates further
+                taxable income. The calculation therefore uses
+                fixed-point iteration.
+            </p>
+
+            <p class="formula-equation">
+                T(n + 1) = UKTax(I + T(n))
+            </p>
+
+            <p class="formula-equation">
+                Grossed-up Taxable Earnings =
+                I + Final Grossed-up Tax
+            </p>
+
+            <p class="formula-equation">
+                Convergence =
+                |T(n + 1) − T(n)| ≤ 0.000001
+            </p>
+
+            <p>
+                The iterative calculation uses a maximum
+                of 100 iterations.
+            </p>
+
+        </div>
+
+        <!-- Actual Swiss employee contributions -->
+
+        <div class="formula-group">
+
+            <h4>10. Actual Swiss Employee Social Security</h4>
+
+            <p class="formula-equation">
+                Initial Contributory Earnings =
+                Protected Net Home Remuneration (CHF) +
+                Housing (CHF) +
+                Relocation Cash Allowance (CHF) +
+                Grossed-up UK Income Tax (CHF)
+            </p>
+
+            <p>
+                Let E represent contributory earnings in CHF.
+            </p>
+
+            <p class="formula-equation">
+                Employee Contributions S(E) =
+                (E × 5.30%) +
+                (min(E, CHF 148,200) × 1.10%)
+            </p>
+
+            <p>
+                Employer-funded employee contributions are
+                included in contributory earnings through
+                an additional iterative gross-up.
+            </p>
+
+            <p class="formula-equation">
+                E(n + 1) =
+                Initial Contributory Earnings + S(E(n))
+            </p>
+
+            <p class="formula-equation">
+                Final Contributory Earnings =
+                Initial Contributory Earnings +
+                Actual Employee Contributions
+            </p>
+
+            <p class="formula-equation">
+                Convergence =
+                |E(n + 1) − E(n)| ≤ 0.000001
+            </p>
+
+            <p>
+                The assessment includes the full housing amount
+                in its recursive gross-up. Actual benefits in kind
+                may require different treatment.
+            </p>
+
+        </div>
+
+        <!-- Swiss employer contributions -->
+
+        <div class="formula-group">
+
+            <h4>11. Actual Swiss Employer Social Security</h4>
+
+            <p class="formula-equation">
+                Employer Basic Contributions =
+                (Final Contributory Earnings × 5.30%) +
+                (min(Final Contributory Earnings,
+                CHF 148,200) × 1.10%)
+            </p>
+
+            <p class="formula-equation">
+                Employer Family Allowance Contributions =
+                Final Contributory Earnings × 1.025%
+            </p>
+
+            <p class="formula-equation">
+                Total Employer Social Security =
+                Employer Basic Contributions +
+                Employer Family Allowance Contributions
+            </p>
+
+            <p>
+                The family allowance contribution assumes
+                membership of the SVA Zurich compensation fund.
+            </p>
+
+        </div>
+
+        <!-- UK National Insurance -->
+
+        <div class="formula-group">
+
+            <h4>12. UK National Insurance</h4>
+
+            <p class="formula-equation">
+                UK Employee National Insurance = £0
+            </p>
+
+            <p class="formula-equation">
+                UK Employer National Insurance = £0
+            </p>
+
+            <p class="formula-equation">
+                UK Class 1A National Insurance = £0
+            </p>
+
+            <p>
+                These values are conditional on continued
+                Swiss social security coverage and satisfaction
+                of the applicable posting requirements.
+                An alternative UK contribution calculation
+                is outside the scope of this model.
+            </p>
+
+        </div>
+
+        <!-- Total employer cost -->
+
+        <div class="formula-group">
+
+            <h4>13. Total Annual Employer Cost</h4>
+
+            <p class="formula-equation">
+                Annual Employer Cost =
+                Gross Home Remuneration
+                + Total Assignment Benefits
+                + Grossed-up UK Income Tax
+                + Actual Employee Social Security
+                + Actual Employer Social Security
+                − Hypothetical Swiss Income Tax
+                − Hypothetical Swiss Social Security
+            </p>
+
+            <p>
+                All components are converted into GBP before
+                calculating the total annual employer cost.
+            </p>
+
+        </div>
+
+        <!-- Combined assignment cost -->
+
+        <div class="formula-group">
+
+            <h4>14. Combined Assignment Cost and Cost Multiple</h4>
+
+            <p class="formula-equation">
+                Combined Assignment Cost =
+                Year 1 Employer Cost + Year 2 Employer Cost
+            </p>
+
+            <p class="formula-equation">
+                Additional Assignment Cost =
+                Combined Assignment Cost −
+                Combined Gross Home Remuneration
+            </p>
+
+            <p class="formula-equation">
+                Annual Cost Multiple =
+                Annual Employer Cost ÷
+                Annual Gross Home Remuneration
+            </p>
+
+            <p class="formula-equation">
+                Combined Cost Multiple =
+                Combined Assignment Cost ÷
+                Combined Gross Home Remuneration
+            </p>
+
+            <p>
+                Calculations retain numerical precision until
+                presentation. Monetary outputs are displayed
+                to two decimal places, and cost multiples
+                to four decimal places.
+            </p>
+
+        </div>
+
+        <p class="calculation-note">
+            These formulas describe the implemented assessment
+            methodology. Refer to the official regulatory sources
+            and calculation assumptions for the conditions,
+            exceptions and limitations associated with each rule.
+        </p>
+
+    </div>
+
+</details>
                 {% with y1=result.year_1 y2=result.year_2 %}
                 <!-- Detailed financial breakdown-->
                 <h3>Detailed Financial Breakdown</h3>
@@ -358,6 +1011,33 @@
                     Calculations retain their original precision.
                     Displayed amounts are rounded to two decimal places.
                 </p>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://www.gov.uk/paye-for-employers/paye-and-payroll"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — Salary and bonuses in payroll
+            </a>
+        </li>
+
+        <li>
+            <a href="https://swisstaxcalculator.estv.admin.ch/#/calculator/income-wealth-tax"
+               target="_blank" rel="noopener noreferrer">
+                ESTV — Swiss income tax calculator
+            </a>
+        </li>
+
+        <li>
+            <a href="https://sozialversicherungen.admin.ch/de/d/6877/download?version=20"
+               target="_blank" rel="noopener noreferrer">
+                BSV — Swiss employee and employer contribution rates (2026)
+            </a>
+        </li>
+    </ul>
+</div>
+
 
                 <!-- Benefit tax classification -->
 
@@ -401,6 +1081,38 @@
                     </table>
 
                 </div>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://www.gov.uk/expenses-and-benefits-relocation/whats-exempt"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — Relocation eligibility, £8,000 exemption and timing
+            </a>
+        </li>
+    </ul>
+
+    <details class="additional-references">
+        <summary>Additional regulatory references (2)</summary>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://www.legislation.gov.uk/ukpga/2003/1/section/339"
+                   target="_blank" rel="noopener noreferrer">
+                    ITEPA 2003 — Temporary workplace tests
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim31815"
+                   target="_blank" rel="noopener noreferrer">
+                    HMRC — Lodging during business travel
+                </a>
+            </li>
+        </ul>
+    </details>
+</div>
                 <!-- Individual benefit treatment -->
                 <h3> Individual Benefit Tax Treatment</h3>
                 <div class="table-wrapper">
@@ -465,6 +1177,60 @@
 
 
                 </div>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://www.gov.uk/expenses-and-benefits-accommodation/work-out-the-value"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — Employer accommodation valuation
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim03139"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — Cash relocation payments
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim03117"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — Temporary living accommodation
+            </a>
+        </li>
+    </ul>
+
+    <details class="additional-references">
+        <summary>Additional regulatory references (3)</summary>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim11521"
+                   target="_blank" rel="noopener noreferrer">
+                    HMRC — Employee bills paid by the employer
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.legislation.gov.uk/ukpga/2003/1/section/280"
+                   target="_blank" rel="noopener noreferrer">
+                    ITEPA 2003 — Shipping domestic belongings
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.legislation.gov.uk/ukpga/2003/1/section/281"
+                   target="_blank" rel="noopener noreferrer">
+                    ITEPA 2003 — Flights and initial lodging
+                </a>
+            </li>
+        </ul>
+    </details>
+</div>
+
                 <!-- Hypothetical Swiss income tax -->
 
                 <h3>Hypothetical Swiss Income Tax Calculation</h3>
@@ -637,6 +1403,80 @@
                     protected net home remuneration under the implemented
                     assignment methodology.
                 </p>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://www.estv.admin.ch/dam/de/sd-web/gnde9CmEsalK/dbst-tairfe-58c-2026-dfi.pdf"
+               target="_blank" rel="noopener noreferrer">
+                ESTV — Federal income tax table and rounding rules (2026)
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.estv2.admin.ch/stp/kb/zh-de.pdf"
+               target="_blank" rel="noopener noreferrer">
+                ESTV — Zurich income tax tariff and deduction limits
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.estv2.admin.ch/sonstige/steuerrechner-steuerberechnungen.pdf"
+               target="_blank" rel="noopener noreferrer">
+                ESTV — Pension and accident insurance estimation methodology
+            </a>
+        </li>
+    </ul>
+
+    <details class="additional-references">
+        <summary>Additional regulatory references (6)</summary>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    ESTV — Federal income tax tariff for single individuals (2026)
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.estv.admin.ch/dam/de/sd-web/oQ0wWcDmCJTS/2a-2026-de.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    ESTV — Federal employment and insurance deduction limits
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.bsv.admin.ch/dam/de/sd-web/sAgdISSXenMT/d_Betr%C3%A4ge%202026.pdf-3#page=2"
+                   target="_blank" rel="noopener noreferrer">
+                    BSV — Occupational pension thresholds (2026)
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/vertreter/steuerbuch/zstb-nr-173-1.pdf#page=8"
+                   target="_blank" rel="noopener noreferrer">
+                    Canton Zurich — Taxable income rounding rules
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.zh.ch/de/steuern-finanzen/steuern/steuerstatistiken/aktuelle-gemeinde-steuerfuesse.html"
+                   target="_blank" rel="noopener noreferrer">
+                    Canton Zurich — Cantonal tax multiplier
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.stadt-zuerich.ch/content/dam/web/de/aktuell/publikationen/2025/budget/budget-2026-beschluss-gemeinderat.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    City of Zurich — Municipal tax decision (2026)
+                </a>
+            </li>
+        </ul>
+    </details>
+</div>
                 <!-- UK income tax gross-up -->
 
                 <h3>UK Income Tax Gross-up Calculation</h3>
@@ -787,6 +1627,38 @@
                     until the difference between successive tax estimates
                     falls within the implemented convergence tolerance.
                 </p>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances"
+               target="_blank" rel="noopener noreferrer">
+                HM Treasury — English income tax rates and allowances for both assignment years
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — PAYE and employer-funded income tax
+            </a>
+        </li>
+    </ul>
+
+    <details class="additional-references">
+        <summary>Additional regulatory references (1)</summary>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim32671"
+                   target="_blank" rel="noopener noreferrer">
+                    HMRC — Foreign employee social insurance contributions
+                </a>
+            </li>
+        </ul>
+    </details>
+</div>
                 <!-- Actual Swiss social security -->
 
                 <h3>Actual Swiss Social Security Calculation</h3>
@@ -943,6 +1815,45 @@
                     applies simplified annual contribution calculations and
                     assumes the specified Zurich family allowance rate.
                 </p>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://sozialversicherungen.admin.ch/de/d/6944"
+               target="_blank" rel="noopener noreferrer">
+                BSV — Swiss contributory wage and gross-up rules by effective date
+            </a>
+        </li>
+
+        <li>
+            <a href="https://svazurich.ch/unsere-produkte/ahv/beitraege/beitragspflicht/arbeitgebende.html"
+               target="_blank" rel="noopener noreferrer">
+                SVA Zurich — Employer contributions and family allowance fund rates
+            </a>
+        </li>
+    </ul>
+
+    <details class="additional-references">
+        <summary>Additional regulatory references (2)</summary>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://www.ahv-iv.ch/Portals/0/Documents/Merkblaetter/Gruppe_2/2.01_d.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    AHV/IV — Salary, bonuses and employer-funded employee contributions
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.ahv-iv.ch/Portals/0/Documents/Merkblaetter/Gruppe_2/2.08_d.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    AHV/IV — Unemployment insurance contributions and earnings ceiling
+                </a>
+            </li>
+        </ul>
+    </details>
+</div>
                 <!-- UK National Insurance -->
 
                 <h3>UK National Insurance Contributions</h3>
@@ -1012,70 +1923,430 @@
                     An alternative UK National Insurance calculation is
                     outside the scope of the implemented model.
                 </p>
+                <div class="financial-references">
+    <h4>Official References</h4>
+
+    <ul class="reference-list">
+        <li>
+            <a href="https://assets.publishing.service.gov.uk/media/6697bfdaa3c2a28abb50d14e/TS_47.2024_UK_Switzerland_Convention_Social_Security_Coordination_with_corrections.pdf#page=1"
+               target="_blank" rel="noopener noreferrer">
+                UK–Switzerland Convention on Social Security Coordination
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gov.uk/guidance/social-security-contributions-for-workers-coming-to-the-uk-from-the-eea-or-switzerland"
+               target="_blank" rel="noopener noreferrer">
+                HMRC — Continued Swiss social security coverage and UK National Insurance exemption
+            </a>
+        </li>
+    </ul>
+
+    <details class="additional-references">
+        <summary>Additional regulatory references (4)</summary>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://assets.publishing.service.gov.uk/media/6978805bf909df76c5e71f89/JAC-advisory-decision-02-2025.pdf#page=1"
+                   target="_blank" rel="noopener noreferrer">
+                    Joint Administrative Committee — Conditions for a genuine international posting
+                </a>
+            </li>
+
+            <li>
+                <a href="https://sozialversicherungen.admin.ch/de/d/6957"
+                   target="_blank" rel="noopener noreferrer">
+                    BSV — International posting guidance by effective date
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.gov.uk/guidance/new-employee-coming-to-work-from-abroad"
+                   target="_blank" rel="noopener noreferrer">
+                    HMRC — PAYE obligations for employees arriving from abroad
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim16465"
+                   target="_blank" rel="noopener noreferrer">
+                    HMRC — Class 1A National Insurance under reciprocal agreements
+                </a>
+            </li>
+        </ul>
+    </details>
+</div>
 
 
                 {% endwith %}
 
                 <!-- Assumptions and limitations -->
                 <div class="assumptions-section">
-                    <h3> Calculation Assumptions and Limitations</h3>
-                    <ul>
-                        <li>
-                            The assignment lasts two years, from 6 April 2026 to 5 April 2028.
-                        </li>
-                        <li>
-                            Annual salary, annual bonus and monthly housing costs remain constant throughout the
-                            assignment.
 
-                        </li>
-                        <li>
-                            Relocation allowance, flights and shipping, and temporary accommodation apply only to Year
-                            1.
+    <h3>Calculation Assumptions and Limitations</h3>
 
-                        </li>
-                        <li>
-                            The exchange rate remains fixed at
-                            {{ result.exchange_rate|floatformat:"4"}}
-                            CHF per GBP throughout the assignment.
-                        </li>
-                        <li>
-                            UK National Insurance contributions are excluded under the assumed continued Swiss coverage.
+    <p>
+        The following assumptions define the scope of the assignment
+        cost estimate and distinguish the implemented assessment model
+        from an actual international payroll calculation.
+    </p>
 
-                        </li>
-                        <li>
-                            The Swiss contribution model uses the assumed Zurich family allowance contribution rate.
+    <h4>Assignment and Currency Assumptions</h4>
 
-                        </li>
-                        <li>
-                            Hypothetical Swiss income tax is estimated using the implemented tax rates and deduction
-                            assumptions.
+    <ul>
+        <li>
+            The assignment lasts two years, from 6 April 2026
+            to 5 April 2028.
+        </li>
 
-                        </li>
-                        <li>
-                            UK income tax gross-up follows the prescribed calculation methodology. Additional UK tax
-                            effects arising from employer-funded employee social security contributions are not
-                            included.
-                        </li>
-                        <li>
-                            Additional employer-specific pension, insurance, administrative and immigration costs are
-                            excluded from the financial estimate.
+        <li>
+            Annual salary, annual bonus and monthly housing costs
+            remain constant throughout the assignment.
+        </li>
 
-                        </li>
-                        <li>
-                            Continued Swiss social security coverage is assumed, subject to eligibility and a valid A1
-                            certificate.
-                        </li>
-                        <li>
-                            The model applies the implemented tax and contribution rates to both assignment years.
-                        </li>
-                    </ul>
-                    <P>
-                        This calculation provides an indicative estimate and should not be treated as professional tax,
-                        payroll or imigration advice.
-                    </P>
+        <li>
+            Relocation allowance, flights and shipping, and temporary
+            accommodation are incurred in Year 1 only.
+        </li>
 
-                </div>
+        <li>
+            The exchange rate remains fixed at
+            {{ result.exchange_rate|floatformat:"4" }}
+            CHF per GBP throughout the assignment.
+            Exchange rate fluctuations are not modelled.
+        </li>
 
+        <li>
+            Calculations retain their numerical precision until
+            presentation. Individually rounded annual costs may
+            differ from the combined assignment total by £0.01.
+        </li>
+    </ul>
+
+    <h4>Hypothetical Swiss Income Tax</h4>
+
+    <ul>
+        <li>
+            The hypothetical calculation assumes a single employee
+            aged 35, residing in Zurich City, with no children,
+            religious affiliation or taxable wealth.
+        </li>
+
+        <li>
+            The calculation uses 2026 Swiss federal, cantonal and
+            communal income tax parameters for both assignment years.
+        </li>
+
+        <li>
+            The Zurich cantonal multiplier is assumed to be 95%,
+            and the municipal multiplier is assumed to be 119%.
+            The municipal rate is based on the adopted 2026 decision
+            and is held constant for assessment purposes.
+        </li>
+
+        <li>
+            Swiss federal income tax tariffs and occupational pension
+            thresholds change in 2027. These changes are not incorporated
+            into the fixed assessment baseline.
+        </li>
+
+        <li>
+            Professional expense deductions and insurance deductions
+            assume sufficient qualifying expenditure to support
+            the amounts claimed.
+        </li>
+
+        <li>
+            Non-occupational accident insurance and occupational
+            pension deductions are estimated using the Swiss Federal
+            Tax Administration's calculator methodology.
+            Actual deductions depend on the employer's insurance
+            arrangements and pension scheme.
+        </li>
+
+        <li>
+            Accident insurance and pension deductions affect hypothetical
+            Swiss taxable income only. They are not separately deducted
+            from protected net home remuneration under the prescribed
+            assignment methodology.
+        </li>
+
+        <li>
+            The separate CHF 24 municipal personal tax is excluded
+            from the hypothetical income tax calculation.
+        </li>
+    </ul>
+
+    <h4>UK Income Tax and Assignment Benefits</h4>
+
+    <ul>
+        <li>
+            English employment income tax rates and personal allowance
+            rules are applied throughout both assignment years.
+            No other taxable income or personal tax adjustments
+            are assumed.
+        </li>
+
+        <li>
+            UK income tax gross-up follows the prescribed assessment
+            methodology, using protected net home remuneration
+            and taxable assignment benefits.
+        </li>
+
+        <li>
+            Permanent accommodation is assumed to be provided by
+            the employer. Its annual rent is used as the taxable
+            accommodation value, assuming no employee contribution,
+            higher annual value or additional accommodation charge.
+        </li>
+
+        <li>
+            Where the employee is legally responsible for the rent
+            and the employer pays or reimburses that liability,
+            the payment may instead constitute taxable earnings.
+        </li>
+
+        <li>
+            No separate UK temporary workplace relief is assumed.
+            An assignment lasting exactly 24 months does not
+            automatically establish eligibility for travel and
+            accommodation relief.
+        </li>
+
+        <li>
+            The relocation allowance is treated as unrestricted
+            taxable cash unless qualifying expenditure and the
+            relevant exemption conditions can be demonstrated.
+        </li>
+
+        <li>
+            The UK relocation exemption is limited to £8,000
+            of aggregate qualifying expenses for the move.
+            Eligibility depends on a qualifying change of residence,
+            reasonable commuting distance, supporting evidence
+            and the applicable statutory deadline.
+        </li>
+
+        <li>
+            The model allocates the relocation exemption to eligible
+            flights and shipping first, followed by temporary
+            accommodation. This allocation order is a modelling
+            convention rather than a statutory requirement.
+        </li>
+
+        <li>
+            Temporary accommodation is assumed to be incurred
+            while arranging permanent accommodation.
+            Any overlap with the full-year permanent housing
+            allowance must be supported by the actual circumstances.
+        </li>
+
+        <li>
+            For duties commencing on 6 April 2026, the normal
+            qualifying relocation expenditure deadline is
+            5 April 2028, subject to applicable exceptions
+            or extensions.
+        </li>
+
+        <li>
+            Additional UK income tax potentially arising from
+            employer-funded Swiss employee social security
+            liabilities is not incorporated into the assessment model.
+            Actual treatment depends on the employee's legal liability
+            and applicable tax provisions.
+        </li>
+    </ul>
+
+    <h4>Swiss Social Security Contributions</h4>
+
+    <ul>
+        <li>
+            Swiss employee and employer contributions are calculated
+            using the implemented 2026 AHV, IV, EO and ALV rates.
+        </li>
+
+        <li>
+            The statutory unemployment insurance contribution
+            ceiling applies by calendar year and employment.
+            The assessment approximates this using one annual
+            contribution ceiling per assignment year.
+        </li>
+
+        <li>
+            Employer family allowance contributions assume membership
+            of the SVA Zurich family allowance fund and its implemented
+            contribution rate of 1.025%.
+            Other compensation funds may apply different rates.
+        </li>
+
+        <li>
+            The Swiss contribution gross-up includes protected net
+            remuneration, housing, taxable relocation cash and
+            employer-funded UK income tax, together with absorbed
+            employee social security contributions.
+        </li>
+
+        <li>
+            Under Swiss wage guidance, benefits provided in kind
+            may remain contributory while being excluded from
+            recursive gross-up treatment.
+            The assessment includes the full housing amount in
+            the recursive calculation.
+            Actual treatment should be confirmed with the relevant
+            Swiss compensation fund.
+        </li>
+
+        <li>
+            No retained-home accommodation expense relief is assumed.
+            Such relief may apply under specific conditions,
+            including continued availability of the original home
+            for personal use and applicable time limitations.
+        </li>
+
+        <li>
+            Flights, shipping and temporary accommodation are treated
+            as qualifying expenses outside Swiss contributory earnings.
+            Their treatment must be confirmed independently of
+            UK tax exemption eligibility.
+        </li>
+    </ul>
+
+    <h4>International Social Security Coverage</h4>
+
+    <ul>
+        <li>
+            Continued Swiss social security coverage is assumed
+            under the UK–Switzerland Convention on Social Security
+            Coordination.
+        </li>
+
+        <li>
+            Posting eligibility requires an expected assignment
+            duration not exceeding 24 months, substantive activities
+            by the sending employer in Switzerland, a continuing
+            employment relationship and satisfaction of the
+            applicable non-replacement and coverage requirements.
+        </li>
+
+        <li>
+            The applicable legislation should be confirmed with
+            the relevant Swiss compensation fund and evidenced
+            by an A1 certificate covering the assignment period.
+        </li>
+
+        <li>
+            UK employee National Insurance, employer National Insurance
+            and Class 1A National Insurance are assumed to be zero
+            while Swiss social security legislation remains applicable.
+        </li>
+
+        <li>
+            UK income tax, PAYE and benefits reporting obligations
+            may continue independently of social security coverage.
+        </li>
+
+        <li>
+            If UK social security legislation applies instead,
+            the estimate must be recalculated.
+            An alternative UK National Insurance calculation is
+            outside the scope of the implemented assessment model.
+        </li>
+    </ul>
+
+    <h4>Excluded Costs and Regulatory Limitations</h4>
+
+    <ul>
+        <li>
+            Employer-specific occupational pension contributions,
+            accident insurance premiums, additional insurance
+            arrangements and administrative charges are excluded.
+        </li>
+
+        <li>
+            No incremental UK Apprenticeship Levy is included
+            under the assumed continued Swiss social security
+            coverage.
+            Actual levy obligations depend on applicable UK
+            National Insurance legislation and employer circumstances.
+        </li>
+
+        <li>
+            Immigration expenses are presented separately in
+            the Immigration tab and are not included in the
+            financial assignment cost.
+        </li>
+
+        <li>
+            Future changes to legislation, tax thresholds,
+            contribution rates and employer-specific arrangements
+            are not automatically incorporated.
+        </li>
+
+        <li>
+            This estimator supports the specified Switzerland-to-UK
+            assignment scenario and does not provide a general
+            multi-country payroll calculation engine.
+        </li>
+    </ul>
+
+    <p class="calculation-note">
+        This application provides an indicative assignment cost estimate
+        and should not be treated as professional tax, payroll or
+        immigration advice. Actual liabilities depend on confirmed
+        employee circumstances, employer arrangements, supporting
+        documentation and applicable regulations.
+    </p>
+
+    <div class="financial-references">
+
+        <h4>Official References</h4>
+
+        <ul class="reference-list">
+            <li>
+                <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim00580"
+                   target="_blank" rel="noopener noreferrer">
+                    HMRC — Employer payment of employee liabilities
+                </a>
+            </li>
+        </ul>
+
+        <details class="additional-references">
+            <summary>Additional regulatory references (3)</summary>
+
+            <ul class="reference-list">
+                <li>
+                    <a href="https://www.estv.admin.ch/dam/de/sd-web/sqbIsYvx0tZg/2-220-D-2026-de.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        ESTV — Federal income tax tariff changes (2027)
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB"
+                       target="_blank" rel="noopener noreferrer">
+                        BSV — Occupational pension threshold changes (2027)
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.gov.uk/guidance/pay-apprenticeship-levy"
+                       target="_blank" rel="noopener noreferrer">
+                        HMRC — Apprenticeship Levy applicability
+                    </a>
+                </li>
+            </ul>
+        </details>
+
+        <p class="reference-note">
+            Regulatory sources reviewed on 16 December 2026.
+            Applicable regulations and contribution rates should
+            be reconfirmed before using the estimate for actual
+            payroll purposes.
+        </p>
+
+    </div>
+
+</div>
 
             </section>
             {% endif %}
@@ -1185,7 +2456,7 @@
                             <li>
                                 <a href="https://assets.publishing.service.gov.uk/media/6a631df9e2d191f0bc8b6e4b/Immigration_Rules_-_Archive_02-04-26.pdf"
                                     target="_blank" rel="noopener noreferrer">
-                                    Archived Immigraiton Rules - 2 April 2026
+                                    Archived Immigration Rules - 2 April 2026
                                 </a>
                             </li>
                         </ul>
@@ -1631,6 +2902,130 @@
                     apply. The employee's occupation code must therefore be
                     confirmed.
                 </p>
+                <details class="formula-panel">
+
+    <summary>
+        <span class="formula-show">
+            View Immigration Cost Formulas
+        </span>
+
+        <span class="formula-hide">
+            Hide Immigration Cost Formulas
+        </span>
+    </summary>
+
+    <div class="formula-content">
+
+        <h3>Immigration Cost Methodology</h3>
+
+        <div class="formula-group">
+
+            <h4>1. Immigration Health Surcharge</h4>
+
+            <p class="formula-equation">
+                IHS = Annual IHS Rate × Chargeable Years
+            </p>
+
+            <p class="formula-equation">
+                Estimated IHS = £1,035 × 2.5 = £2,587.50
+            </p>
+
+            <p>
+                The estimate assumes a chargeable visa permission
+                period exceeding two years but not exceeding
+                two and a half years.
+            </p>
+
+        </div>
+
+        <div class="formula-group">
+
+            <h4>2. Immigration Skills Charge</h4>
+
+            <p class="formula-equation">
+                ISC = First 12 Months Charge +
+                (Additional Six-Month Periods × Six-Month Charge)
+            </p>
+
+            <p class="formula-equation">
+                Small Sponsor ISC =
+                £480 + (2 × £240) = £960
+            </p>
+
+            <p class="formula-equation">
+                Medium or Large Sponsor ISC =
+                £1,320 + (2 × £660) = £2,640
+            </p>
+
+            <p>
+                The charge applies unless an applicable
+                exemption is established.
+            </p>
+
+        </div>
+
+        <div class="formula-group">
+
+            <h4>3. Applicant Expenditure</h4>
+
+            <p class="formula-equation">
+                Applicant Expenditure =
+                Visa Application Fee +
+                Immigration Health Surcharge
+            </p>
+
+            <p class="formula-equation">
+                Applicant Expenditure =
+                £769 + £2,587.50 = £3,356.50
+            </p>
+
+        </div>
+
+        <div class="formula-group">
+
+            <h4>4. Sponsor Expenditure</h4>
+
+            <p class="formula-equation">
+                Sponsor Expenditure =
+                Certificate of Sponsorship Fee +
+                Immigration Skills Charge +
+                Sponsor Licence Fee (if required)
+            </p>
+
+        </div>
+
+        <div class="formula-group">
+
+            <h4>5. Combined Immigration Expenditure</h4>
+
+            <p class="formula-equation">
+                Combined Immigration Expenditure =
+                Applicant Expenditure + Sponsor Expenditure
+            </p>
+
+            <p class="formula-equation">
+                Combined Expenditure if ISC Exempt =
+                Combined Immigration Expenditure −
+                Immigration Skills Charge
+            </p>
+
+            <p>
+                Optional priority services, ETA fees,
+                professional fees and potential refunds
+                are excluded from the standard estimates.
+            </p>
+
+        </div>
+
+        <p class="calculation-note">
+            Immigration expenditure is presented separately
+            from the financial assignment cost. The calculations
+            use historical fees applicable before 8 April 2026.
+        </p>
+
+    </div>
+
+</details>
 
                 <!-- Estimated immigration expenditure scenarios -->
 
