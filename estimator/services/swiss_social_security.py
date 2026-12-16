@@ -12,7 +12,7 @@ ALV_CEILING = Decimal("148200")
 def calculate_swiss_social_security(
     gross_pay_chf: Decimal,
 ) -> dict:
-    if not gross_pay_chf.is_finite or gross_pay_chf < 0:
+    if not gross_pay_chf.is_finite() or gross_pay_chf < 0:
         raise ValueError("Gross pay must be a valid non-negative amount.")
 
     ahv = gross_pay_chf * AHV_RATE

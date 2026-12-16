@@ -41,7 +41,6 @@ def index(request):
                 )
 
                 validated = True
-                print(result["total_employer_cost_gbp"])
             except (ValueError, RuntimeError) as error:
                 form.add_error(None, str(error))
 

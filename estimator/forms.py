@@ -53,7 +53,7 @@ class AssignmentCostForm(forms.Form):
         max_digits=12,
         decimal_places=2,
         initial=Decimal("3000"),
-        help_text="Monthly accomodation paid by the employer",
+        help_text="Monthly accommodation paid by the employer",
     )
 
     relocation_allowance = forms.DecimalField(
@@ -72,19 +72,19 @@ class AssignmentCostForm(forms.Form):
         max_digits=12,
         decimal_places=2,
         initial=Decimal("6000"),
-        help_text="One_off relocation expenses in the first year",
+        help_text="One-off relocation expenses in the first year",
     )
 
     temporary_accommodation = forms.DecimalField(
-        label="Temporary accomodation (GBP)",
+        label="Temporary accommodation (GBP)",
         min_value=Decimal("0"),
         max_digits=12,
         decimal_places=2,
         initial=Decimal("4000"),
-        help_text="Temporary accomodation in the first year.",
+        help_text="Temporary accommodation in the first year.",
     )
 
-    # Currency coversion
+    # Currency conversion
 
     exchange_rate = forms.DecimalField(
         label="Exchange rate (CHF per GBP)",
