@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -31,495 +30,1103 @@
 
         <nav class="tabs" aria-label="Estimator navigation">
 
-            <button type="button" class="tab-button active"
-                    data-target="cost-estimate" aria-pressed="true">
+            <button type="button" class="tab-button active" data-target="cost-estimate" aria-pressed="true">
                 Cost Estimate
             </button>
 
-            <button type="button" class="tab-button"
-                    data-target="immigration" aria-pressed="false">
+            <button type="button" class="tab-button" data-target="immigration" aria-pressed="false">
                 Immigration
             </button>
 
         </nav>
 
-        
+
         <section id="cost-estimate" class="tab-content">
 
-    <h2>Assignment Cost Estimate</h2>
+            <h2>Assignment Cost Estimate</h2>
 
-    <p>
-        Enter the assignment details to calculate the estimated
-        total employer cost.
-    </p>
-
-    <form method="post" class="assignment-form">
-
-        {% csrf_token %}
-
-        {% if form.errors %}
-            <div class="error-message" role="alert">
-                Please correct the highlighted errors below.
-                {{ form.non_field_errors }}
-            </div>
-        {% endif %}
-
-        <!-- Assignment details -->
-
-        <fieldset>
-
-            <legend>Assignment Details</legend>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.home_country.as_field_group }}
-                </div>
-
-                <div class="form-group">
-                    {{ form.host_country.as_field_group }}
-                </div>
-
-                <div class="form-group">
-                    <span class="field-label">
-                        Assignment start date
-                    </span>
-                    <p class="fixed-value">6 April 2026</p>
-                </div>
-
-                <div class="form-group">
-                    <span class="field-label">
-                        Assignment end date
-                    </span>
-                    <p class="fixed-value">5 April 2028</p>
-                </div>
-
-            </div>
-
-        </fieldset>
-
-        <!-- Home remuneration -->
-
-        <fieldset>
-
-            <legend>Home Remuneration</legend>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.annual_salary.as_field_group }}
-                </div>
-
-                <div class="form-group">
-                    {{ form.annual_bonus.as_field_group }}
-                </div>
-
-            </div>
-
-        </fieldset>
-
-        <!-- Assignment benefits -->
-
-        <fieldset>
-
-            <legend>Assignment Benefits</legend>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.monthly_housing.as_field_group }}
-                </div>
-
-                <div class="form-group">
-                    {{ form.relocation_allowance.as_field_group }}
-                </div>
-
-                <div class="form-group">
-                    {{ form.flights_shipping.as_field_group }}
-                </div>
-
-                <div class="form-group">
-                    {{ form.temporary_accommodation.as_field_group }}
-                </div>
-
-            </div>
-
-        </fieldset>
-
-        <!-- Exchange rate -->
-
-        <fieldset>
-
-            <legend>Currency Conversion</legend>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.exchange_rate.as_field_group }}
-                </div>
-
-            </div>
-
-        </fieldset>
-
-        <button type="submit" class="calculate-button">
-            Calculate Assignment Cost
-        </button>
-
-    </form>
-
-    {% if result %}
-
-    <section class="financial-results">
-        <h2> Assignment Cost Summary</h2>
-        <p>
-            Estimated employer costs for the two-year assignment from Switzerland to the United Kingdom.
-        </p>
-        <!-- Total assignment cost -->
-         <div class="total-cost-summary">
-            <h3>Total Estimated Employer Cost</h3>
-            <p class="total-cost-value">
-                £{{result.total_employer_cost_gbp|floatformat:"2g"}}
-            </p>
             <p>
-                {{result.cost_multiple|floatformat:"4"}} times combined gross home remuneration.
+                Enter the assignment details to calculate the estimated
+                total employer cost.
             </p>
-         </div>
-         <!-- Summary cards -->
-          <div class="results-grid">
-            <div class="result-card">
-                <h3> Year 1 Employer Cost</h3>
-                <p class="result-value">
-                    £{{result.year_1.total_employer_cost_gbp|floatformat:"2g"}}
-                </p>
-                <p>6 April 2026 - 5 April 2027</p>
-            </div>
-            <div class="result-card">
-                <h3> Year 2 Employer Cost</h3>
-                <p class="result-card">
-                    £{{ result.year_2.total_employer_cost_gbp|floatformat:"2g"}}
 
-                </p>
-                <p> April 2027 - 5 April 2028</p>
+            <form method="post" class="assignment-form">
 
-            </div>
-            <div class="result-card">
-                <h3>Combined Home Remuneration</h3>
-                <p class="result-value">
-                    £{{ result.total_home_remuneration_gbp|floatformat:"2g"}}
+                {% csrf_token %}
 
-                </p>
+                {% if form.errors %}
+                <div class="error-message" role="alert">
+                    Please correct the highlighted errors below.
+                    {{ form.non_field_errors }}
                 </div>
-                <div class="result-card">
-                    <h3> Additional Assignment cost</h3>
-                    <p class="result-value">
-                        £ {{result.additional_assignment_cost_gbp|floatformat:"2g"}}
+                {% endif %}
 
+                <!-- Assignment details -->
+
+                <fieldset>
+
+                    <legend>Assignment Details</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            {{ form.home_country.as_field_group }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.host_country.as_field_group }}
+                        </div>
+
+                        <div class="form-group">
+                            <span class="field-label">
+                                Assignment start date
+                            </span>
+                            <p class="fixed-value">6 April 2026</p>
+                        </div>
+
+                        <div class="form-group">
+                            <span class="field-label">
+                                Assignment end date
+                            </span>
+                            <p class="fixed-value">5 April 2028</p>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- Home remuneration -->
+
+                <fieldset>
+
+                    <legend>Home Remuneration</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            {{ form.annual_salary.as_field_group }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.annual_bonus.as_field_group }}
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- Assignment benefits -->
+
+                <fieldset>
+
+                    <legend>Assignment Benefits</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            {{ form.monthly_housing.as_field_group }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.relocation_allowance.as_field_group }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.flights_shipping.as_field_group }}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.temporary_accommodation.as_field_group }}
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- Exchange rate -->
+
+                <fieldset>
+
+                    <legend>Currency Conversion</legend>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            {{ form.exchange_rate.as_field_group }}
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+                <button type="submit" class="calculate-button">
+                    Calculate Assignment Cost
+                </button>
+
+            </form>
+
+            {% if result %}
+
+            <section class="financial-results">
+                <h2> Assignment Cost Summary</h2>
+                <p>
+                    Estimated employer costs for the two-year assignment from Switzerland to the United Kingdom.
+                </p>
+                <!-- Total assignment cost -->
+                <div class="total-cost-summary">
+                    <h3>Total Estimated Employer Cost</h3>
+                    <p class="total-cost-value">
+                        £{{result.total_employer_cost_gbp|floatformat:"2g"}}
                     </p>
+                    <p>
+                        {{result.cost_multiple|floatformat:"4"}} times combined gross home remuneration.
+                    </p>
+                </div>
+                <!-- Summary cards -->
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3> Year 1 Employer Cost</h3>
+                        <p class="result-value">
+                            £{{result.year_1.total_employer_cost_gbp|floatformat:"2g"}}
+                        </p>
+                        <p>6 April 2026 - 5 April 2027</p>
+                    </div>
+                    <div class="result-card">
+                        <h3> Year 2 Employer Cost</h3>
+                        <p class="result-value">
+                            £{{ result.year_2.total_employer_cost_gbp|floatformat:"2g"}}
+
+                        </p>
+                        <p>6 April 2027 - 5 April 2028</p>
+
+                    </div>
+                    <div class="result-card">
+                        <h3>Combined Home Remuneration</h3>
+                        <p class="result-value">
+                            £{{ result.total_home_remuneration_gbp|floatformat:"2g"}}
+
+                        </p>
+                    </div>
+                    <div class="result-card">
+                        <h3> Additional Assignment Cost</h3>
+                        <p class="result-value">
+                            £ {{result.additional_assignment_cost_gbp|floatformat:"2g"}}
+
+                        </p>
+
+                    </div>
+                </div>
+                {% with y1=result.year_1 y2=result.year_2 %}
+                <!-- Detailed financial breakdown-->
+                <h3>Detailed Financial Breakdown</h3>
+                <p>All amounts in the following table are expressed in GBP.</p>
+                <div class="table-wrapper">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Financial Component</th>
+                                <th scope="col">Year 1</th>
+                                <th scope="col"> Year 2</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+                            <!-- Home remuneration -->
+                            <tr class="category-row">
+                                <th colspan="3">Home Remuneration</th>
+                            </tr>
+                            <tr>
+                                <th scope="row">Annual Salary</th>
+                                <td>{{ y1.home_remuneration.annual_salary_gbp|floatformat:"2g"}}</td>
+                                <td>{{ y2.home_remuneration.annual_salary_gbp|floatformat:"2g"}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Annual Bonus</th>
+                                <td>{{ y1.home_remuneration.annual_bonus_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.home_remuneration.annual_bonus_gbp|floatformat:"2g" }}</td>
+                            </tr>
+                            <tr class="subtotal-row">
+                                <th scope="row">Gross Home Remuneration</th>
+                                <td> {{ y1.home_remuneration.gross_pay_gbp|floatformat:"2g" }}</td>
+                                <td> {{ y2.home_remuneration.gross_pay_gbp|floatformat:"2g"}} </td>
+                            </tr>
+
+                            <!-- Assignment benefits -->
+
+                            <tr class="category-row">
+                                <th colspan="3">Assignment Benefits</th>
+
+                            </tr>
+                            <tr>
+                                <th scope="row">Housing</th>
+                                <td>{{ y1.assignment_benefits.housing_gbp|floatformat:"2g"}}</td>
+                                <td>{{ y2.assignment_benefits.housing_gbp|floatformat:"2g"}}</td>
+
+                            </tr>
+                            <tr>
+                                <th scope="row">Relocation Allowance</th>
+                                <td> {{ y1.assignment_benefits.relocation_allowance_gbp|floatformat:"2g"}} </td>
+                                <td> {{ y2.assignment_benefits.relocation_allowance_gbp|floatformat:"2g"}}</td>
+
+                            </tr>
+                            <tr>
+                                <th scope="row">Flights and Shipping</th>
+                                <td> {{ y1.assignment_benefits.flights_shipping_gbp|floatformat:"2g" }} </td>
+                                <td> {{ y2.assignment_benefits.flights_shipping_gbp|floatformat:"2g" }} </td>
+
+                            </tr>
+                            <tr>
+                                <th scope="row"> Temporary Accommodation</th>
+                                <td> {{ y1.assignment_benefits.temporary_accommodation_gbp| floatformat:"2g" }} </td>
+                                <td> {{ y2.assignment_benefits.temporary_accommodation_gbp| floatformat:"2g" }}</td>
+
+                            </tr>
+                            <tr class="subtotal-row">
+                                <th scope="row">Total Assignment Benefits</th>
+                                <td> {{ y1.assignment_benefits.total_benefits_gbp|floatformat:"2g" }} </td>
+                                <td> {{ y2.assignment_benefits.total_benefits_gbp|floatformat:"2g" }} </td>
+
+                            </tr>
+
+                            <!-- Actual tax and social security -->
+
+                            <tr class="category-row">
+                                <th colspan="3"> Tax and Social Security Costs </th>
+
+                            </tr>
+
+                            <tr>
+                                <th scope="row">UK Income Tax Including Gross-up</th>
+                                <td> {{ y1.grossed_up_tax_gbp|floatformat:"2g" }} </td>
+                                <td> {{ y2.grossed_up_tax_gbp|floatformat:"2g" }} </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"> Actual Employee Social Security</th>
+                                <td> {{ y1.actual_employee_contributions_gbp|floatformat:"2g" }} </td>
+                                <td> {{ y2.actual_employee_contributions_gbp|floatformat:"2g" }} </td>
+
+                            </tr>
+                            <tr>
+                                <th scope="row"> Actual Employer Social Security</th>
+                                <td> {{ y1.actual_employer_contributions_gbp|floatformat:"2g" }}</td>
+                                <td> {{ y2.actual_employer_contributions_gbp|floatformat:"2g" }}</td>
+
+                            </tr>
+
+                            <!-- Hypothetical deductions -->
+
+                            <tr class="category-row">
+                                <th colspan="3"> Hypothetical Home Deductions</th>
+                            </tr>
+
+                            <tr class="deduction-row">
+                                <th scope="row">Hypothetical Swiss Income Tax </th>
+                                <td>-{{ y1.hypothetical_tax_gbp|floatformat:"2g" }}</td>
+                                <td>-{{ y2.hypothetical_tax_gbp|floatformat:"2g" }}</td>
+
+
+                            </tr>
+
+                            <tr class="deduction-row">
+                                <th scope="row">Hypothetical Swiss Social Security</th>
+                                <td>-{{ y1.hypothetical_social_security_gbp|floatformat:"2g"}}</td>
+                                <td>-{{ y2.hypothetical_social_security_gbp|floatformat:"2g"}}</td>
+                            </tr>
+
+
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <th scope="row">Total Employer Cost</th>
+                                <td> {{ y1.total_employer_cost_gbp|floatformat:"2g" }} </td>
+                                <td> {{ y2.total_employer_cost_gbp|floatformat:"2g" }}</td>
+
+                            </tr>
+                            <tr class="multiple-row">
+                                <th scope="row">Cost Multiple</th>
+                                <td> {{ y1.cost_multiple|floatformat:"4" }}</td>
+                                <td> {{ y2.cost_multiple|floatformat:"4" }}</td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
 
                 </div>
-            </div>
-            {% with y1=result.year_1 y2=result.year_2 %}
-            <!-- Detailed financial breakdown-->
-             <h3>Detailed Financial Breakdown</h3>
-             <p>All amounts in the following table are expressed in GBP.</p>
-             <div class="table-wrapper">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Financial Component</th>
-                            <th scope="col">Year 1</th>
-                            <th scope="col"> Year 2</th>
+                <p class="calculation-note">
+                    Calculations retain their original precision.
+                    Displayed amounts are rounded to two decimal places.
+                </p>
 
-                        </tr>
+                <!-- Benefit tax classification -->
 
-                    </thead>
+                <h3>UK Benefit Tax Classification </h3>
+                <div class="table-wrapper">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Classification (GBP) </th>
+                                <th scope="col"> Year 1 </th>
+                                <th scope="col"> Year 2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"> Taxable Cash</th>
+                                <td> {{ y1.benefit_classification.taxable_cash_gbp|floatformat:"2g"}}</td>
+                                <td> {{ y2.benefit_classification.taxable_cash_gbp|floatformat:"2g"}}</td>
+                            </tr>
 
-                    <tbody>
-                        <!-- Home remuneration -->
-                         <tr class="category-row">
-                            <th colspan="3">Home Remuneration</th>
-                         </tr>
-                         <tr>
-                            <th scope="row">Annual Salary</th>
-                            <td>{{ y1.home_remuneration.annual_salary_gbp|floatformat:"2g"}}</td>
-                            <td>{{ y2.home_remuneration.annual_salary_gbp|floatformat:"2g"}}</td>
-                         </tr>
-                         <tr>
-                            <th scope="row">Annual Bonus</th>
-                            <td>{{ y1.home_remuneration.annual_bonus_gbp|floatformat:"2g" }}</td>
-                            <td>{{ y2.home_remuneration.annual_bonus_gbp|floatformat:"2g" }}</td>
-                         </tr>
-                         <tr class="subtotal-row">
-                            <th scope="row">Gross Home Remuneration</th>
-                            <td> {{ y1.home_remuneration.gross_pay_gbp|floatformat:"2g" }}</td>
-                            <td> {{ y2.home_remuneration.gross_pay_gbp|floatformat:"2g"}} </td>
-                         </tr>
+                            <tr>
+                                <th scope="row"> Taxable Benefits in Kind</th>
+                                <td> {{ y1.benefit_classification.taxable_bik_gbp|floatformat:"2g" }}</td>
+                                <td> {{ y2.benefit_classification.taxable_bik_gbp|floatformat:"2g" }}</td>
+                            </tr>
 
-                         <!-- Assignment benefits -->
+                            <tr>
+                                <th scope="row"> Exempt Benefits</th>
+                                <td> {{ y1.benefit_classification.exempt_benefits_gbp|floatformat:"2g"}}</td>
+                                <td> {{ y2.benefit_classification.exempt_benefits_gbp|floatformat:"2g"}}</td>
+                            </tr>
+                            <tr class="subtotal-row">
+                                <th scope="row"> Total Taxable Benefits</th>
+                                <td> {{ y1.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }} </td>
+                                <td> {{ y2.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }}</td>
 
-                         <tr class="category-row">
-                            <th colspan="3">Assignment Benefits</th>
+                            </tr>
 
-                         </tr>
-                         <tr>
-                            <th scope="row">Housing</th>
-                            <td>{{ y1.assignment_benefits.housing_gbp|floatformat:"2g"}}</td>
-                            <td>{{ y2.assignment_benefits.housing_gbp|floatformat:"2g"}}</td>
+                        </tbody>
 
-                         </tr>
-                         <tr>
-                            <th scope="row">Relocation Allowance</th>
-                            <td> {{ y1.assignment_benefits.relocation_allowance_gbp|floatformat:"2g"}} </td>
-                            <td> {{ y2.assignment_benefits.relocation_allowance_gbp|floatformat:"2g"}}</td>
+                    </table>
 
-                         </tr>
-                         <tr>
-                            <th scope="row">Flights and Shipping</th>
-                            <td> {{ y1.assignment_benefits.flights_shipping_gbp|floatformat:"2g" }} </td>
-                            <td> {{ y2.assignment_benefits.flights_shipping_gbp|floatformat:"2g" }} </td>
+                </div>
+                <!-- Individual benefit treatment -->
+                <h3> Individual Benefit Tax Treatment</h3>
+                <div class="table-wrapper">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th scope="col"> Benefit and Tax Treatment</th>
+                                <th scope="col"> Year 1 (GBP) </th>
+                                <th scope="col"> Year 2 (GBP) </th>
 
-                         </tr>
-                         <tr>
-                            <th scope="row"> Temporary Accommodation</th>
-                            <td> {{ y1.assignment_benefits.temporary_accommodation_gbp| floatformat:"2g" }} </td>
-                            <td> {{ y2.assignment_benefits.temporary_accommodation_gbp| floatformat:"2g" }}</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Housing - Taxable Benefit in Kind </th>
+                                <td> {{ y1.benefit_classification.taxable_housing_gbp|floatformat:"2g"}}</td>
+                                <td> {{ y2.benefit_classification.taxable_housing_gbp|floatformat:"2g"}}</td>
 
-                         </tr>
-                         <tr class="subtotal-row">
-                            <th scope="row">Total Assignment Benefits</th>
-                            <td> {{ y1.assignment_benefits.total_benefits_gbp|floatformat:"2g" }} </td>
-                            <td> {{ y2.assignment_benefits.total_benefits_gbp|floatformat:"2g" }} </td>
+                            </tr>
 
-                         </tr>
+                            <tr>
+                                <th scope="row"> Relocation Allowance - Taxable Cash</th>
+                                <td> {{ y1.benefit_classification.taxable_relocation_allowance_gbp|floatformat:"2g"}}
+                                </td>
+                                <td> {{ y2.benefit_classification.taxable_relocation_allowance_gbp|floatformat:"2g"}}
+                                </td>
 
-                         <!-- Actual tax and social security -->
+                            </tr>
 
-                         <tr class="category-row">
-                            <th colspan="3"> Tax and Social Security Costs </th>
+                            <tr>
+                                <th scope="row"> Flights and Shipping - Exempt Portion</th>
+                                <td> {{ y1.benefit_classification.exempt_flights_shipping_gbp|floatformat:"2g"}}</td>
+                                <td> {{ y2.benefit_classification.exempt_flights_shipping_gbp|floatformat:"2g"}}</td>
 
-                         </tr>
+                            </tr>
 
-                         <tr>
-                            <th scope="row">UK Income Tax Including Gross-up</th>
-                            <td> {{ y1.grossed_up_tax_gbp|floatformat:"2g" }} </td>
-                            <td> {{ y2.grossed_up_tax_gbp|floatformat:"2g" }} </td>
-                         </tr>
-                         <tr>
-                            <th scope="row"> Actual Employee Social Security</th>
-                            <td> {{ y1.actual_employee_contributions_gbp|floatformat:"2g" }} </td>
-                            <td> {{ y2.actual_employee_contributions_gbp|floatformat:"2g" }} </td>
+                            <tr>
+                                <th scope="row">Flights and Shipping - Taxable Portion </th>
+                                <td> {{ y1.benefit_classification.taxable_flights_shipping_gbp|floatformat:"2g"}}</td>
+                                <td> {{ y2.benefit_classification.taxable_flights_shipping_gbp|floatformat:"2g"}}</td>
 
-                         </tr>
-                         <tr>
-                            <th scope="row"> Actual Employer Social Security</th>
-                            <td> {{ y1.actual_employer_contributions_gbp|floatformat:"2g" }}</td>
-                            <td> {{ y2.actual_employer_contributions_gbp|floatformat:"2g" }}</td>
+                            </tr>
 
-                         </tr>
+                            <tr>
+                                <th scope="row">Temporary Accommodation - Exempt Portion </th>
+                                <td> {{ y1.benefit_classification.exempt_temporary_accommodation_gbp|floatformat:"2g"}}
+                                </td>
+                                <td> {{ y2.benefit_classification.exempt_temporary_accommodation_gbp|floatformat:"2g"}}
+                                </td>
 
-                         <!-- Hypothetical deductions -->
+                            </tr>
+                            <tr>
+                                <th scope="row"> Temporary Accommodation - Taxable Portion </th>
+                                <td> {{ y1.benefit_classification.taxable_temporary_accommodation_gbp|floatformat:"2g"}}
+                                </td>
+                                <td> {{ y2.benefit_classification.taxable_temporary_accommodation_gbp|floatformat:"2g"}}
+                                </td>
 
-                         <tr class="category-row">
-                            <th colspan="3"> Hypothetical Home Deductions</th>
-                         </tr>
-
-                         <tr class="deduction-row">
-                            <th scope="row">Hypothetical Swiss Income Tax </th>
-                            <td>-{{ y1.hypothetical_tax_gbp|floatformat:"2g" }}</td>
-                            <td>-{{ y2.hypothetical_tax_gbp|floatformat:"2g" }}</td>
-
-
-                         </tr>
-
-                         <tr class="deduction-row">
-                            <th scope="row">Hypothetical Swiss Social Security</th>
-                            <td>-{{ y1.hypothetical_social_security_gbp|floatformat:"2g"}}</td>
-                            <td>-{{ y2.hypothetical_social_security_gbp|floatformat:"2g"}}</td>
-                         </tr>
-
-
-                    </tbody>
-                    <tfoot>
-                        <tr class="total-row">
-                            <th scope="row">Total Employer Cost</th>
-                            <td> {{ y1.total_employer_cost_gbp|floatformat:"2g" }} </td>
-                            <td> {{ y2.total_employer_cost_gbp|floatformat:"2g" }}</td>
-
-                        </tr>
-                        <tr class="multiple-row">
-                            <th scope="row">Cost Multiple</th>
-                            <td> {{ y1.cost_multiple|floatformat:"4" }}</td>
-                            <td> {{ y2.cost_multiple|floatformat:"4" }}</td>
-                        </tr>
-                    </tfoot>
-
-                </table>
-
-             </div>
-             <p class="calculation-note">
-                Calculations retain their original precision.
-                Displayed amounts are rounded to two decimal places.
-             </p>
-
-             <!-- Benefit tax classiication -->
-
-             <h3>UK Benefit Tax Clasification </h3>
-             <div class="table-wrapper">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Classification (GBP) </th>
-                            <th scope="col"> Year 1 </th>
-                            <th scope="col"> Year 2</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row"> Taxable Cash</th>
-                            <td> {{ y1.benefit_classification.taxable_cash_gbp|floatformat:"2g"}}</td>
-                            <td> {{ y2.benefit_classification.taxable_cash_gbp|floatformat:"2g"}}</td>
-                        </tr>
-
-                        <tr>
-                            <th scope="row"> Taxable Benefits in Kind</th>
-                            <td> {{ y1.benefit_classification.taxable_bik_gbp|floatformat:"2g" }}</td>
-                            <td> {{ y2.benefit_classification.taxable_bik_gbp|floatformat:"2g" }}</td>
-                        </tr>
-
-                        <tr>
-                        <th scope="row"> Exempt Benefits</th>
-                        <td> {{ y1.benefit_classification.exempt_benefits_gbp|floatformat:"2g"}}</td>
-                        <td> {{ y2.benefit_classification.exempt_benefits_gbp|floatformat:"2g"}}</td>
-                        </tr>
-                    <tr class="subtotal-row">
-                        <th scope="row"> Total Taxable Benefits</th>
-                        <td> {{ y1.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }} </td>
-                        <td> {{ y2.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }}</td>
-
-                    </tr>
-
-                    </tbody>
-
-                </table>
-
-             </div>
-             <!-- Individual benefit treatment -->
-            <h3> Individual Benefit Tax Treatment</h3>
-            <div class="table-wrapper">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th scope="col"> Benefit and Tax Treatment</th>
-                            <th scope="col"> Year 1 (GBP) </th>
-                            <th scope="col"> Year 2 (GBP) </th>
-
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Housing - Taxable Benefit in Kind </th>
-                            <td> {{ y1.benefit_classification.taxable_housing_gbp|floatformat:"2g"}}</td>
-                            <td> {{ y2.benefit_classification.taxable_housing_gbp|floatformat:"2g"}}</td>
-
-                        </tr>
-
-                        <tr>
-                            <th scope="row"> Relocation Allowance - Taxable Cash</th>
-                            <td> {{ y1.benefit_classification.taxable_relocation_allowance_gbp|floatformat:"2g"}}</td>
-                            <td> {{ y2.benefit_classification.taxable_relocation_allowance_gbp|floatformat:"2g"}}</td>
-
-                        </tr>
-
-                        <tr>
-                            <th scope="row"> Flights and Shipping - Exempt Portion</th>
-                            <td> {{ y1.benefit_classification.exempt_flights_shipping_gbp|floatformat:"2g"}}</td>
-                            <td> {{ y2.benefit_classification.exempt_flights_shipping_gbp|floatformat:"2g"}}</td>
-
-                        </tr>
-
-                        <tr>
-                            <th scope="row">Flights and Shipping - Taxable Portion </th>
-                            <td> {{ y1.benefit_classification.taxable_flights_shipping_gbp|floatformat:"2g"}}</td>
-                            <td> {{ y2.benefit_classification.taxable_flights_shipping_gbp|floatformat:"2g"}}</td>
-
-                        </tr>
-                    
-                        <tr>
-                            <th scope="row">Temporary Accommodation - Exempt Portion </th>
-                            <td> {{ y1.benefit_classification.exempt_temporary_accommodation_gbp|floatformat:"2g"}} </td>
-                            <td> {{ y2.benefit_classification.exempt_temporary_accommodation_gbp|floatformat:"2g"}} </td>
-
-                        </tr>
-                        <tr>
-                            <th scope="row"> Temporary Accommodation - Taxable Portion </th>
-                            <td> {{ y1.benefit_classification.taxable_temporary_accommodation_gbp|floatformat:"2g"}}</td>
-                            <td> {{ y2.benefit_classification.taxable_temporary_accommodation_gbp|floatformat:"2g"}}</td>
-
-                        </tr>
-                    </tbody>
+                            </tr>
+                        </tbody>
                     </table>
 
 
-            </div>
+                </div>
+                <!-- Hypothetical Swiss income tax -->
 
-            {% endwith %}
+                <h3>Hypothetical Swiss Income Tax Calculation</h3>
 
-            <!-- Assumptions and limitations -->
-             <div class="assumptions-section">
-                <h3> Calculation Assumptions and Limitations</h3>
-                <ul>
-                    <li>
-                        The assignment lasts two years, from 6 April 2026 to 5 April 2028.
-                    </li>
-                    <li>
-                        Annual salary, annual bonus and monthly housing costs remain constant throughout the assignment.
+                <p>
+                    The following calculation estimates the employee's hypothetical
+                    Swiss income tax. All amounts are expressed in CHF.
+                </p>
 
-                    </li>
-                    <li>
-                        Relocation allowance, flights and shipping, and temporary accomodation apply only to Year 1.
+                <div class="table-wrapper">
+                    <table class="results-table">
 
-                    </li>
-                    <li>
-                        The exchange rate remains fixed at 
-                        {{ result.exchange_rate|floatformat:"4"}}
-                        CHF per GBP throughout the assignment.
-                    </li>
-                    <li>
-                        UK National Insurance contributions are excluded under the assumed continued Swiss coverage.
+                        <thead>
+                            <tr>
+                                <th scope="col">Calculation Component (CHF)</th>
+                                <th scope="col">Year 1</th>
+                                <th scope="col">Year 2</th>
+                            </tr>
+                        </thead>
 
-                    </li>
-                    <li>
-                        The Swiss contribution model uses the assumed Zurich family allowance contribution rate.
+                        <tbody>
 
-                    </li>
-                    <li>
-                        Hypothetical Swiss income tax is estimated using the implemented tax rates and deduction assumptions.
+                            <tr class="category-row">
+                                <th colspan="3">Income and Deductions</th>
+                            </tr>
 
-                    </li>
-                    <li>
-                        UK income tax gross-up follows the presribed calculation methodology. Additional UK tax effects arising from employer-funded employee social security contributions are not included.
-                    </li>
-                    <li>
-                        Additional employer-specific pension, insurance, administrative and imigration costs are excluded from the financial estimate.
+                            <tr>
+                                <th scope="row">Gross Home Remuneration</th>
+                                <td>{{ y1.home_remuneration.gross_pay_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.home_remuneration.gross_pay_chf|floatformat:"2g" }}</td>
+                            </tr>
 
-                    </li>
-                    <li>
-                        Continued Swiss social security coverag is assumed, subject to eligibility and a valid A1 certificate.
-                    </li>
-                    <li>
-                        The model applies the implemented tax and contributions rates to both assignment years.
-                    </li>
-                </ul>
-                <P>
-                    This calculation provides an indicative estimate and should not be treated as professional tax, payroll or imigration advice.
-                </P>
+                            <tr>
+                                <th scope="row">Social Security Deduction</th>
+                                <td>{{ y1.hypothetical_swiss_tax.social_security_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.social_security_chf|floatformat:"2g" }}</td>
+                            </tr>
 
-             </div>
+                            <tr>
+                                <th scope="row">Accident Insurance Deduction (NBU)</th>
+                                <td>{{ y1.hypothetical_swiss_tax.nbu_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.nbu_chf|floatformat:"2g" }}</td>
+                            </tr>
 
-        
-    </section>
-    {% endif %}
+                            <tr>
+                                <th scope="row">Occupational Pension Deduction (BVG)</th>
+                                <td>{{ y1.hypothetical_swiss_tax.bvg_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.bvg_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Net Salary for Tax Purposes</th>
+                                <td>{{ y1.hypothetical_swiss_tax.net_salary_for_tax_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.net_salary_for_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Taxable Income Calculation</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Professional Expenses Deduction</th>
+                                <td>{{ y1.hypothetical_swiss_tax.professional_expenses_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.professional_expenses_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Federal Insurance Deduction</th>
+                                <td>{{ y1.hypothetical_swiss_tax.federal_insurance_deduction_chf|floatformat:"2g" }}
+                                </td>
+                                <td>{{ y2.hypothetical_swiss_tax.federal_insurance_deduction_chf|floatformat:"2g" }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Zurich Insurance Deduction</th>
+                                <td>{{ y1.hypothetical_swiss_tax.zurich_insurance_deduction_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.zurich_insurance_deduction_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Federal Taxable Income</th>
+                                <td>{{ y1.hypothetical_swiss_tax.federal_taxable_income_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.federal_taxable_income_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Zurich Taxable Income</th>
+                                <td>{{ y1.hypothetical_swiss_tax.zurich_taxable_income_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.zurich_taxable_income_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Swiss Income Tax</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Federal Income Tax</th>
+                                <td>{{ y1.hypothetical_swiss_tax.federal_tax_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.federal_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Zurich Basic Tax (Intermediate)</th>
+                                <td>{{ y1.hypothetical_swiss_tax.zurich_basic_tax_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.zurich_basic_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Cantonal Income Tax</th>
+                                <td>{{ y1.hypothetical_swiss_tax.cantonal_tax_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.cantonal_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Communal Income Tax</th>
+                                <td>{{ y1.hypothetical_swiss_tax.communal_tax_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_swiss_tax.communal_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Total Hypothetical Swiss Income Tax</th>
+                                <td>{{ y1.hypothetical_tax_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.hypothetical_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Net Home Remuneration</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Gross Home Remuneration</th>
+                                <td>{{ y1.home_remuneration.gross_pay_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.home_remuneration.gross_pay_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="deduction-row">
+                                <th scope="row">Hypothetical Swiss Income Tax</th>
+                                <td>-{{ y1.hypothetical_tax_chf|floatformat:"2g" }}</td>
+                                <td>-{{ y2.hypothetical_tax_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="deduction-row">
+                                <th scope="row">Hypothetical Swiss Social Security</th>
+                                <td>-{{ y1.hypothetical_social_security_chf|floatformat:"2g" }}</td>
+                                <td>-{{ y2.hypothetical_social_security_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Net Home Remuneration</th>
+                                <td>{{ y1.net_home_pay_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.net_home_pay_chf|floatformat:"2g" }}</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p class="calculation-note">
+                    Zurich basic tax is an intermediate calculation used to
+                    determine cantonal and communal income tax. It is not
+                    an additional tax payable.
+                </p>
+
+                <p class="calculation-note">
+                    Estimated accident insurance (NBU) and occupational pension
+                    (BVG) deductions are used for hypothetical Swiss income tax
+                    calculations only. They are not separately deducted from
+                    protected net home remuneration under the implemented
+                    assignment methodology.
+                </p>
+                <!-- UK income tax gross-up -->
+
+                <h3>UK Income Tax Gross-up Calculation</h3>
+
+                <p>
+                    The UK income tax calculation accounts for the additional
+                    taxable income arising from employer-funded UK income tax.
+                    All monetary amounts are expressed in GBP.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Calculation Component (GBP)</th>
+                                <th scope="col">Year 1</th>
+                                <th scope="col">Year 2</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr class="category-row">
+                                <th colspan="3">Income Before Gross-up</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Net Home Remuneration</th>
+                                <td>{{ y1.net_home_pay_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.net_home_pay_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Taxable Assignment Benefits</th>
+                                <td>{{ y1.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.benefit_classification.total_taxable_benefits_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Income Before Gross-up</th>
+                                <td>{{ y1.uk_tax_gross_up.income_before_gross_up_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.uk_tax_gross_up.income_before_gross_up_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Income Including Gross-up</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Income Including Employer-funded Tax</th>
+                                <td>{{ y1.uk_tax_gross_up.grossed_up_taxable_income_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.uk_tax_gross_up.grossed_up_taxable_income_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Personal Allowance</th>
+                                <td>{{ y1.uk_tax_gross_up.uk_tax_breakdown.personal_allowance_gbp|floatformat:"2g" }}
+                                </td>
+                                <td>{{ y2.uk_tax_gross_up.uk_tax_breakdown.personal_allowance_gbp|floatformat:"2g" }}
+                                </td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Taxable Income After Personal Allowance</th>
+                                <td>{{ y1.uk_tax_gross_up.uk_tax_breakdown.taxable_income_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.uk_tax_gross_up.uk_tax_breakdown.taxable_income_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">UK Income Tax Breakdown</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Basic Rate Tax (20%)</th>
+                                <td>{{ y1.uk_tax_gross_up.uk_tax_breakdown.basic_rate_tax_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.uk_tax_gross_up.uk_tax_breakdown.basic_rate_tax_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Higher Rate Tax (40%)</th>
+                                <td>{{ y1.uk_tax_gross_up.uk_tax_breakdown.higher_rate_tax_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.uk_tax_gross_up.uk_tax_breakdown.higher_rate_tax_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Additional Rate Tax (45%)</th>
+                                <td>{{ y1.uk_tax_gross_up.uk_tax_breakdown.additional_rate_tax_gbp|floatformat:"2g" }}
+                                </td>
+                                <td>{{ y2.uk_tax_gross_up.uk_tax_breakdown.additional_rate_tax_gbp|floatformat:"2g" }}
+                                </td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Total Grossed-up UK Income Tax</th>
+                                <td>{{ y1.grossed_up_tax_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.grossed_up_tax_gbp|floatformat:"2g" }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Calculation Convergence</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Number of Iterations</th>
+                                <td>{{ y1.uk_tax_gross_up.iterations }}</td>
+                                <td>{{ y2.uk_tax_gross_up.iterations }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Calculation Converged</th>
+                                <td>{{ y1.uk_tax_gross_up.converged|yesno:"Yes,No,Unknown" }}</td>
+                                <td>{{ y2.uk_tax_gross_up.converged|yesno:"Yes,No,Unknown" }}</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <h4>UK Tax Gross-up Methodology</h4>
+
+                <p>
+                    Income before gross-up is calculated by adding taxable
+                    assignment benefits to the employee's protected net home
+                    remuneration.
+                </p>
+
+                <p>
+                    <strong>
+                        I = Net Home Remuneration + Taxable Assignment Benefits
+                    </strong>
+                </p>
+
+                <p>
+                    Employer-funded UK income tax is itself treated as taxable
+                    income under the implemented calculation methodology.
+                    The calculation therefore iteratively solves:
+                </p>
+
+                <p>
+                    <strong>T = UKTax(I + T)</strong>
+                </p>
+
+                <p class="calculation-note">
+                    I represents income before gross-up, and T represents
+                    employer-funded UK income tax. The calculation repeats
+                    until the difference between successive tax estimates
+                    falls within the implemented convergence tolerance.
+                </p>
+                <!-- Actual Swiss social security -->
+
+                <h3>Actual Swiss Social Security Calculation</h3>
+
+                <p>
+                    Actual Swiss social security contributions are calculated
+                    under the assumption that the employee remains covered
+                    by the Swiss social security system throughout the assignment.
+                    All monetary amounts are expressed in CHF.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Calculation Component (CHF)</th>
+                                <th scope="col">Year 1</th>
+                                <th scope="col">Year 2</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr class="category-row">
+                                <th colspan="3">Contributory Earnings</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Initial Contributory Earnings</th>
+                                <td>{{ y1.social_security_gross_up.initial_contributory_earnings_chf|floatformat:"2g" }}
+                                </td>
+                                <td>{{ y2.social_security_gross_up.initial_contributory_earnings_chf|floatformat:"2g" }}
+                                </td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Final Contributory Earnings</th>
+                                <td>{{ y1.social_security_gross_up.final_contributory_earnings_chf|floatformat:"2g" }}
+                                </td>
+                                <td>{{ y2.social_security_gross_up.final_contributory_earnings_chf|floatformat:"2g" }}
+                                </td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Employee Social Security Contributions</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Old Age and Survivors Insurance (AHV)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.ahv_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.ahv_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Disability Insurance (IV)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.iv_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.iv_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Loss of Earnings Compensation (EO)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.eo_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.eo_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Unemployment Insurance Earnings Base</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_base_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_base_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Unemployment Insurance (ALV)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Total Employee Contributions</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.employee_contributions_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.employee_contributions_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Employer Social Security Contributions</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Employer Basic Contributions</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.employer_basic_contributions_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.employer_basic_contributions_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Employer Family Allowance Contributions</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.employer_family_allowance_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.employer_family_allowance_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Total Employer Contributions</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.employer_total_contributions_chf|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.employer_total_contributions_chf|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr class="category-row">
+                                <th colspan="3">Calculation Convergence</th>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Number of Iterations</th>
+                                <td>{{ y1.social_security_gross_up.iterations }}</td>
+                                <td>{{ y2.social_security_gross_up.iterations }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Calculation Converged</th>
+                                <td>{{ y1.social_security_gross_up.converged|yesno:"Yes,No,Unknown" }}</td>
+                                <td>{{ y2.social_security_gross_up.converged|yesno:"Yes,No,Unknown" }}</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <h4>Swiss Social Security Gross-up Methodology</h4>
+
+                <p>
+                    Under the implemented model, initial contributory earnings
+                    include protected net home remuneration, housing costs,
+                    the applicable relocation cash allowance and employer-funded
+                    UK income tax, converted into Swiss francs where necessary.
+                </p>
+
+                <p>
+                    Employer-funded employee social security contributions
+                    are subsequently included in contributory earnings through
+                    an iterative gross-up calculation.
+                </p>
+
+                <p>
+                    <strong>
+                        Final Contributory Earnings = Initial Contributory
+                        Earnings + Employer-funded Employee Contributions
+                    </strong>
+                </p>
+
+                <p class="calculation-note">
+                    The applicable treatment of benefits, employer-funded
+                    contributions and contributory earnings must be confirmed
+                    with the relevant Swiss compensation fund. The model
+                    applies simplified annual contribution calculations and
+                    assumes the specified Zurich family allowance rate.
+                </p>
+                <!-- UK National Insurance -->
+
+                <h3>UK National Insurance Contributions</h3>
+
+                <p>
+                    The following table shows the UK National Insurance
+                    treatment under the assumed continued Swiss social
+                    security coverage.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Contribution Component</th>
+                                <th scope="col">Year 1</th>
+                                <th scope="col">Year 2</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Applicable Social Security Country</th>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.social_security_country }}
+                                </td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.social_security_country }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">UK Employee National Insurance (GBP)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.uk_employee_ni_gbp|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.uk_employee_ni_gbp|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">UK Employer National Insurance (GBP)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.uk_employer_ni_gbp|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.uk_employer_ni_gbp|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">UK Class 1A National Insurance (GBP)</th>
+                                <td>{{
+                                    y1.social_security_gross_up.social_security_breakdown.uk_class_1a_ni_gbp|floatformat:"2g"
+                                    }}</td>
+                                <td>{{
+                                    y2.social_security_gross_up.social_security_breakdown.uk_class_1a_ni_gbp|floatformat:"2g"
+                                    }}</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p class="calculation-note">
+                    UK National Insurance contributions are assumed to be
+                    zero because the employee is expected to remain subject
+                    to Swiss social security legislation under the applicable
+                    international posting arrangements.
+                </p>
+
+                <p class="calculation-note">
+                    Continued Swiss coverage is conditional on satisfying
+                    the relevant posting requirements and should be evidenced
+                    by an A1 certificate. If UK social security legislation
+                    applies instead, the financial estimate must be revised.
+                    An alternative UK National Insurance calculation is
+                    outside the scope of the implemented model.
+                </p>
+
+
+                {% endwith %}
+
+                <!-- Assumptions and limitations -->
+                <div class="assumptions-section">
+                    <h3> Calculation Assumptions and Limitations</h3>
+                    <ul>
+                        <li>
+                            The assignment lasts two years, from 6 April 2026 to 5 April 2028.
+                        </li>
+                        <li>
+                            Annual salary, annual bonus and monthly housing costs remain constant throughout the
+                            assignment.
+
+                        </li>
+                        <li>
+                            Relocation allowance, flights and shipping, and temporary accommodation apply only to Year
+                            1.
+
+                        </li>
+                        <li>
+                            The exchange rate remains fixed at
+                            {{ result.exchange_rate|floatformat:"4"}}
+                            CHF per GBP throughout the assignment.
+                        </li>
+                        <li>
+                            UK National Insurance contributions are excluded under the assumed continued Swiss coverage.
+
+                        </li>
+                        <li>
+                            The Swiss contribution model uses the assumed Zurich family allowance contribution rate.
+
+                        </li>
+                        <li>
+                            Hypothetical Swiss income tax is estimated using the implemented tax rates and deduction
+                            assumptions.
+
+                        </li>
+                        <li>
+                            UK income tax gross-up follows the prescribed calculation methodology. Additional UK tax
+                            effects arising from employer-funded employee social security contributions are not
+                            included.
+                        </li>
+                        <li>
+                            Additional employer-specific pension, insurance, administrative and immigration costs are
+                            excluded from the financial estimate.
+
+                        </li>
+                        <li>
+                            Continued Swiss social security coverage is assumed, subject to eligibility and a valid A1
+                            certificate.
+                        </li>
+                        <li>
+                            The model applies the implemented tax and contribution rates to both assignment years.
+                        </li>
+                    </ul>
+                    <P>
+                        This calculation provides an indicative estimate and should not be treated as professional tax,
+                        payroll or imigration advice.
+                    </P>
+
+                </div>
+
+
+            </section>
+            {% endif %}
 
         </section>
 
@@ -537,8 +1144,8 @@
 
             <div class="immigration-summary">
                 <h3> Recommended Immigration Route </h3>
-                <p class = "visa-name">
-                    Senior or Specialist Worker Visa 
+                <p class="visa-name">
+                    Senior or Specialist Worker Visa
                 </p>
                 <p>Global Business Mobility</p>
                 <p class="eligibility-note">
@@ -548,83 +1155,86 @@
 
             </div>
 
-            <!-- Immigraiton requirements -->
+            <!-- Immigration requirements -->
 
-             <div class="immigration-grid">
+            <div class="immigration-grid">
                 <!-- Work permit -->
 
                 <div class="immigration-card">
 
                     <h3> Work Permit Requirements</h3>
 
-                    <p> The Global Business Mobility - Senior or Specialist Worker visa is the proposed route for this temporary intra-company assignment. .</p>
+                    <p> The Global Business Mobility - Senior or Specialist Worker visa is the proposed route for this
+                        temporary intra-company assignment.</p>
                     <h4> Eligibility Requirements </h4>
                     <ul>
-                       <li>
-                         A qualifying annual salary of at least £52,500 or the occupation-specific going rate, whichever is higher.
-                       </li>
-                       <li> At least 12 months of qualifying overseas employment, unless the employee earns £73,900 or more annually.</li>
-                       <li>
-                        An eligible occupation under the UK Immigration Rules. 
-                       </li>
-                       <li>
-                        A valid Certiicate of Sponsorship (CoS) from an appropriately licensed UK sponsor.
-                       </li>
-                       <li>
-                        Maintenance funds of £1,270, unless an exemption applies or maintenance is certified by the sponsor.
-                       </li>
-                       <li>
-                        No separate English language test is required.
-                       </li>
+                        <li>
+                            A qualifying annual salary of at least £52,500 or the occupation-specific going rate,
+                            whichever is higher.
+                        </li>
+                        <li> At least 12 months of qualifying overseas employment, unless the employee earns £73,900 or
+                            more annually.</li>
+                        <li>
+                            An eligible occupation under the UK Immigration Rules.
+                        </li>
+                        <li>
+                            A valid Certificate of Sponsorship (CoS) from an appropriately licensed UK sponsor.
+                        </li>
+                        <li>
+                            Maintenance funds of £1,270, unless an exemption applies or maintenance is certified by the
+                            sponsor.
+                        </li>
+                        <li>
+                            No separate English language test is required.
+                        </li>
                     </ul>
                     <h4> Assignment Assessment</h4>
-                    <p> 
-                        The employee has three years of overseas employment and an indicative annual basic salary of £136,363.64, based on CHF 150,000 and the default exchange rate of 1.10 CHF per GBP.
+                    <p>
+                        The employee has three years of overseas employment and an indicative annual basic salary of
+                        £136,363.64, based on CHF 150,000 and the default exchange rate of 1.10 CHF per GBP.
 
                     </p>
                     <p>
-                        The employee appears to satisfy the general salary threshold. However, the occupation code, working hours, qualifying salary and sponsor licence status must be confirmed.
+                        The employee appears to satisfy the general salary threshold. However, the occupation code,
+                        working hours, qualifying salary and sponsor licence status must be confirmed.
                     </p>
                     <p>
-                        The proposed two-year assignment appears compatible with this route, subject to the applicable maximum stay and previous relevant immigration permission. This route does not directly lead to settlement.
+                        The proposed two-year assignment appears compatible with this route, subject to the applicable
+                        maximum stay and previous relevant immigration permission. This route does not directly lead to
+                        settlement.
                     </p>
                     <div class="source-links">
                         <h4> Official Sources</h4>
                         <ul>
                             <li>
-                                <a href="https://www.gov.uk/senior-specialist-worker-visa/eligibility"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - Visa Eligibility and Salary Requirements 
-                        </a>
+                                <a href="https://www.gov.uk/senior-specialist-worker-visa/eligibility" target="_blank"
+                                    rel="noopener noreferrer">
+                                    GOV.UK - Visa Eligibility and Salary Requirements
+                                </a>
                             </li>
                             <li>
-                                <a href="https://www.gov.uk/senior-specialist-worker-visa"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - Visa Overview and Duration
-                        </a>
+                                <a href="https://www.gov.uk/senior-specialist-worker-visa" target="_blank"
+                                    rel="noopener noreferrer">
+                                    GOV.UK - Visa Overview and Duration
+                                </a>
                             </li>
                             <li>
                                 <a href="https://www.gov.uk/senior-specialist-worker-visa/how-much-it-costs"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - Financial Maintenance Requirements
-                        </a>
+                                    target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Financial Maintenance Requirements
+                                </a>
                             </li>
                             <li>
                                 <a href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            Immigration Rules - Eligible Occupations 
-                        </a>
+                                    target="_blank" rel="noopener noreferrer">
+                                    Immigration Rules - Eligible Occupations
+                                </a>
                             </li>
                             <li>
                                 <a href="https://assets.publishing.service.gov.uk/media/6a631df9e2d191f0bc8b6e4b/Immigration_Rules_-_Archive_02-04-26.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            Archived Immigraiton Rules - 2 April 2026
-                        </a>
+                                    target="_blank" rel="noopener noreferrer">
+                                    Archived Immigraiton Rules - 2 April 2026
+                                </a>
                             </li>
                         </ul>
                         <!-- Official sources-->
@@ -636,11 +1246,13 @@
 
                 <div class="immigration-card">
                     <h3> Business Visitor Requirements</h3>
-                    <p>A Swiss national does not normally require a Standard Visitor visa for a short business visit to the United Kingdom.
+                    <p>A Swiss national does not normally require a Standard Visitor visa for a short business visit to
+                        the United Kingdom.
 
                     </p>
                     <p>
-                        An Electronic Travel Authorisation (ETA) is generally required unless the employee already holds suitable UK immigration permission or qualifies for an exemption.
+                        An Electronic Travel Authorisation (ETA) is generally required unless the employee already holds
+                        suitable UK immigration permission or qualifies for an exemption.
                     </p>
                     <h4> Permitted Business Activities</h4>
                     <ul>
@@ -666,10 +1278,12 @@
                         Business visitors can normally stay up to six months per visit, subject to the visitor rules.
                     </p>
                     <p>
-                        Visitor permission cannot be used to undertake the substantive two-year employment assignment. Appropriate work permission must be obtained before starting the assignment.
+                        Visitor permission cannot be used to undertake the substantive two-year employment assignment.
+                        Appropriate work permission must be obtained before starting the assignment.
                     </p>
                     <p>
-                        An ETA is normally valid for two years or until the associated passport expires, whichever occur first.
+                        An ETA is normally valid for two years or until the associated passport expires, whichever
+                        occurs first.
 
                     </p>
 
@@ -678,45 +1292,41 @@
                         <ul>
                             <li>
                                 <a href="https://www.gov.uk/guidance/visiting-the-uk-as-an-eu-eea-or-swiss-citizen"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - Visiting the UK as a Swiss Citizen</a>
+                                    target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Visiting the UK as a Swiss Citizen</a>
                             </li>
                             <li>
-                                <a href="https://www.gov.uk/standard-visitor/visit-on-business"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - Permitted Business Activities
-                        </a>
+                                <a href="https://www.gov.uk/standard-visitor/visit-on-business" target="_blank"
+                                    rel="noopener noreferrer">
+                                    GOV.UK - Permitted Business Activities
+                                </a>
                             </li>
                             <li>
-                                <a href="https://www.gov.uk/eta"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - Electronic Travel Authorisation
-                        </a>
+                                <a href="https://www.gov.uk/eta" target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Electronic Travel Authorisation
+                                </a>
                             </li>
                             <li>
-                                <a href="https://www.gov.uk/eta/apply"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                            GOV.UK - ETA Application Requirements
-                        </a>
+                                <a href="https://www.gov.uk/eta/apply" target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - ETA Application Requirements
+                                </a>
 
                             </li>
                         </ul>
-                        <!-- Offficial sources-->
+                        <!-- Official sources-->
                     </div>
                 </div>
                 <!-- Passport -->
 
                 <div class="immigration-card">
                     <h3> Passport Requirements</h3>
-                    <p> The employee should hold a valid Swiss passport covering the entire intended stay in the United Kingdom.
+                    <p> The employee should hold a valid Swiss passport covering the entire intended stay in the United
+                        Kingdom.
 
                     </p>
                     <p>
-                        A Swiss national identity card is generally insufficient for entry unless a specific immigration exception applies.
+                        A Swiss national identity card is generally insufficient for entry unless a specific immigration
+                        exception applies.
 
                     </p>
                     <h4>
@@ -734,8 +1344,8 @@
                             Employment details and annual salary.
                         </li>
                         <li>
-                              The employee's occupation code.
-                            </li>
+                            The employee's occupation code.
+                        </li>
                         <li>
                             Sponsor name and sponsor licence number.
 
@@ -746,768 +1356,746 @@
                         <li>
                             Certified translations of supporting documents, where applicable.
                         </li>
-                        </ul>
-                        <h4> Additional Considerations</h4>
-                        <p>
-                            An ETA is electronically linked to the passport used during the application. The employee must travel using the associated passport.
+                    </ul>
+                    <h4> Additional Considerations</h4>
+                    <p>
+                        An ETA is electronically linked to the passport used during the application. The employee must
+                        travel using the associated passport.
 
-                        </p>
-                        <p>
-                            Additional documentation, including tuberculosis
-                            testing evidence, may be required depending on
-                            the employee's residence history and individual
-                            circumstances.
-                        </p>
+                    </p>
+                    <p>
+                        Additional documentation, including tuberculosis
+                        testing evidence, may be required depending on
+                        the employee's residence history and individual
+                        circumstances.
+                    </p>
 
-                    
+
                     <div class="source-links">
                         <!-- Official sources -->
-                         <h4> Official Sources
+                        <h4> Official Sources
 
-                         </h4>
-                         <ul>
+                        </h4>
+                        <ul>
                             <li>
                                 <a href="https://www.gov.uk/guidance/visiting-the-uk-as-an-eu-eea-or-swiss-citizen"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                    target="_blank" rel="noopener noreferrer">
                                     GOV.UK - Passport and Entry Requirements
-                                    </a>
+                                </a>
 
                             </li>
                             <li>
                                 <a href="https://www.gov.uk/senior-specialist-worker-visa/documents-you-need-to-apply"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
+                                    target="_blank" rel="noopener noreferrer">
                                     GOV.UK - Required Visa Documentation
-                                    </a>
+                                </a>
 
                             </li>
                             <li>
-                            <a href="https://www.gov.uk/tb-test-visa"
-                                target="_blank"
-                                rel="noopener noreferrer">
-                                GOV.UK - Tuberculosis Testing Requirements
-                            </a>
+                                <a href="https://www.gov.uk/tb-test-visa" target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Tuberculosis Testing Requirements
+                                </a>
                             </li>
                             <li>
-                            <a href="https://www.gov.uk/eta/apply"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                                GOV.UK - ETA and Passport Requirements
-                            </a>
-                            </li>       
-                         </ul>
+                                <a href="https://www.gov.uk/eta/apply" target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - ETA and Passport Requirements
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
                 <div class="immigration-card">
-                <h3> Employer Obligations</h3>
+                    <h3> Employer Obligations</h3>
 
-                <p>The UK subsidiary must hold or obtain an
-                    appropriate sponsor licence covering the
-                    Senior or Specialist Worker visa route.
-                </p>
-                <h4> Sponsorship Responsibilities</h4>
-               <ul>
-                <li>
-                    Confirm the empoyee's eligible occupation code and qualifying salary.
-                </li>
-                <li>
-                    Assign a valid Certificate of Sponsorship.
-                </li>
-                <li>
-                    Pay the applicable sponsorship fees and Immigration Skills Charge, unless exempt.
-                </li>
-                <li>
-                    Complete appropriate right-to-work checks before employment begins.
-
-                </li>
-
-                <li>
-                     Maintain employee documentation and sponsorship records.
-                </li>
-
-                <li>
-                    Monitor compliance with immigration conditions and report relevant changes to UK Visas and Immigration.
-                </li>
-
-                <li>
-                    Comply with applicable UK employment and payroll obligations.
-                </li>
-
-               </ul>
-               
-               <h4> Social Security and Payroll </h4>
-
-               <p> The Swiss employer should obtain an A1 certificate from the relevant Swiss social security authority where the applicable posting conditions are met.
-
-               </p>
-
-                <p>
-                    Continued Swiss social security coverage may
-                    exclude UK National Insurance contributions
-                    during the qualifying assignment period.
-                    The applicable coverage must be established
-                    rather than assumed solely from the assignment
-                    duration.
-                </p>
-
-                <p>
-                    UK income tax and PAYE obligations must be
-                    assessed separately from social security coverage.
-                </p>
-
-
-                <div class="source-links">
-                    <h4> Official Sources </h4>
-                    <!-- Official sources -->
-                     <ul>
+                    <p>The UK subsidiary must hold or obtain an
+                        appropriate sponsor licence covering the
+                        Senior or Specialist Worker visa route.
+                    </p>
+                    <h4> Sponsorship Responsibilities</h4>
+                    <ul>
                         <li>
-                    <a href="https://www.gov.uk/uk-visa-sponsorship-employers/your-responsibilities"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GOV.UK - Sponsor Responsibilities
-                    </a>
-                </li>
+                            Confirm the employee's eligible occupation code and qualifying salary.
+                        </li>
+                        <li>
+                            Assign a valid Certificate of Sponsorship.
+                        </li>
+                        <li>
+                            Pay the applicable sponsorship fees and Immigration Skills Charge, unless exempt.
+                        </li>
+                        <li>
+                            Complete appropriate right-to-work checks before employment begins.
 
-                <li>
-                    <a href="https://www.gov.uk/government/publications/sponsor-a-global-business-mobility-worker/workers-and-temporary-workers-sponsor-a-global-business-mobility-worker-accessible"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GOV.UK - Global Business Mobility Sponsor Guidance
-                    </a>
-                </li>
+                        </li>
 
-                <li>
-                    <a href="https://www.gov.uk/uk-visa-sponsorship-employers/immigration-skills-charge"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GOV.UK - Immigration Skills Charge
-                    </a>
-                </li>
+                        <li>
+                            Maintain employee documentation and sponsorship records.
+                        </li>
 
-                <li>
-                    <a href="https://www.gov.uk/check-job-applicant-right-to-work"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GOV.UK - Right-to-Work Checks
-                    </a>
-                </li>
+                        <li>
+                            Monitor compliance with immigration conditions and report relevant changes to UK Visas and
+                            Immigration.
+                        </li>
 
-                <li>
-                    <a href="https://www.gov.uk/guidance/social-security-contributions-for-workers-coming-to-the-uk-from-the-eea-or-switzerland"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        HMRC - UK and Swiss Social Security Coverage
-                    </a>
-                </li>
+                        <li>
+                            Comply with applicable UK employment and payroll obligations.
+                        </li>
 
-                <li>
-                    <a href="https://www.gov.uk/guidance/new-employee-coming-to-work-from-abroad"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        HMRC - Payroll for Employees Coming from Abroad
-                    </a>
-                </li>
+                    </ul>
 
-                     </ul>
+                    <h4> Social Security and Payroll </h4>
+
+                    <p> The Swiss employer should obtain an A1 certificate from the relevant Swiss social security
+                        authority where the applicable posting conditions are met.
+
+                    </p>
+
+                    <p>
+                        Continued Swiss social security coverage may
+                        exclude UK National Insurance contributions
+                        during the qualifying assignment period.
+                        The applicable coverage must be established
+                        rather than assumed solely from the assignment
+                        duration.
+                    </p>
+
+                    <p>
+                        UK income tax and PAYE obligations must be
+                        assessed separately from social security coverage.
+                    </p>
+
+
+                    <div class="source-links">
+                        <h4> Official Sources </h4>
+                        <!-- Official sources -->
+                        <ul>
+                            <li>
+                                <a href="https://www.gov.uk/uk-visa-sponsorship-employers/your-responsibilities"
+                                    target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Sponsor Responsibilities
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.gov.uk/government/publications/sponsor-a-global-business-mobility-worker/workers-and-temporary-workers-sponsor-a-global-business-mobility-worker-accessible"
+                                    target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Global Business Mobility Sponsor Guidance
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.gov.uk/uk-visa-sponsorship-employers/immigration-skills-charge"
+                                    target="_blank" rel="noopener noreferrer">
+                                    GOV.UK - Immigration Skills Charge
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.gov.uk/check-job-applicant-right-to-work" target="_blank"
+                                    rel="noopener noreferrer">
+                                    GOV.UK - Right-to-Work Checks
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.gov.uk/guidance/social-security-contributions-for-workers-coming-to-the-uk-from-the-eea-or-switzerland"
+                                    target="_blank" rel="noopener noreferrer">
+                                    HMRC - UK and Swiss Social Security Coverage
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.gov.uk/guidance/new-employee-coming-to-work-from-abroad"
+                                    target="_blank" rel="noopener noreferrer">
+                                    HMRC - Payroll for Employees Coming from Abroad
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+
                 </div>
-
-             </div>
 
             </div>
 
             <!-- Immigration costs -->
 
-            
-<!-- Immigration costs -->
-
-<section class="immigration-costs">
-
-    <h3>Estimated Immigration Costs</h3>
-
-    <p>
-        The following estimates use the historical immigration fees
-        applicable to applications made in early 2026, before the
-        assignment starts on 6 April 2026.
-    </p>
-
-    <div class="table-wrapper">
-
-        <table class="results-table">
-
-            <thead>
-                <tr>
-                    <th scope="col">Cost Component</th>
-                    <th scope="col">Amount (GBP)</th>
-                    <th scope="col">Responsibility</th>
-                    <th scope="col">Applicability</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <th scope="row">Visa Application Fee</th>
-                    <td>£769.00</td>
-                    <td>Applicant</td>
-                    <td>Overseas application for up to three years</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Immigration Health Surcharge</th>
-                    <td>£2,587.50</td>
-                    <td>Applicant</td>
-                    <td>Estimated, subject to visa duration and exemptions</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Certificate of Sponsorship</th>
-                    <td>£525.00</td>
-                    <td>Sponsor</td>
-                    <td>Required for the proposed visa route</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Immigration Skills Charge</th>
-                    <td>£960.00 / £2,640.00</td>
-                    <td>Sponsor</td>
-                    <td>Depends on sponsor size and applicable exemptions</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Sponsor Licence</th>
-                    <td>£574.00 / £1,579.00</td>
-                    <td>Sponsor</td>
-                    <td>Only if a new sponsor licence is required</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Electronic Travel Authorisation</th>
-                    <td>£16.00</td>
-                    <td>Traveller</td>
-                    <td>Separate business visit, if required</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <!-- Immigration Health Surcharge explanation -->
-
-    <h4>Immigration Health Surcharge</h4>
-
-    <p>
-        The standard annual Immigration Health Surcharge is £1,035.
-        Visa permission is expected to extend beyond the two-year
-        employment period. The surcharge is calculated in six-month
-        increments, resulting in an estimated charge of:
-    </p>
-
-    <p>
-        <strong>£1,035 × 2.5 years = £2,587.50</strong>
-    </p>
-
-    <p>
-        The actual surcharge depends on the chargeable period of
-        immigration permission. An eligible employee with a
-        registered Swiss S1 certificate may qualify for a full
-        or partial refund.
-    </p>
-
-    <!-- Immigration Skills Charge explanation -->
-
-    <h4>Immigration Skills Charge</h4>
-
-    <p>
-        The Immigration Skills Charge depends on the size of the
-        sponsoring organisation and the duration of sponsored
-        employment.
-    </p>
-
-    <div class="table-wrapper">
-
-        <table class="results-table">
-
-            <thead>
-                <tr>
-                    <th scope="col">Period</th>
-                    <th scope="col">Small or Charitable Sponsor</th>
-                    <th scope="col">Medium or Large Sponsor</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <th scope="row">First 12 Months</th>
-                    <td>£480.00</td>
-                    <td>£1,320.00</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Following 6 Months</th>
-                    <td>£240.00</td>
-                    <td>£660.00</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Final 6 Months</th>
-                    <td>£240.00</td>
-                    <td>£660.00</td>
-                </tr>
-
-                <tr class="subtotal-row">
-                    <th scope="row">Total for Two Years</th>
-                    <td>£960.00</td>
-                    <td>£2,640.00</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <p>
-        The specific EU intra-company transfer exemption does not
-        apply to the stated Swiss nationality and home-country
-        scenario. However, occupation-specific exemptions may
-        apply. The employee's occupation code must therefore be
-        confirmed.
-    </p>
-
-    <!-- Estimated immigration expenditure scenarios -->
-
-    <h3>Estimated Total Immigration Expenditure</h3>
-
-    <p>
-        The following scenarios account for the sponsor's size,
-        existing licence status and potential Immigration Skills
-        Charge exemptions.
-    </p>
-
-    <div class="table-wrapper">
-
-        <table class="results-table">
-
-            <thead>
-                <tr>
-                    <th scope="col">Employer Scenario</th>
-                    <th scope="col">Sponsor Cost</th>
-                    <th scope="col">Applicant Cost</th>
-                    <th scope="col">Combined Total</th>
-                    <th scope="col">Total if ISC Exempt</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <th scope="row">Small - Existing Licence</th>
-                    <td>£1,485.00</td>
-                    <td>£3,356.50</td>
-                    <td>£4,841.50</td>
-                    <td>£3,881.50</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Small - New Licence</th>
-                    <td>£2,059.00</td>
-                    <td>£3,356.50</td>
-                    <td>£5,415.50</td>
-                    <td>£4,455.50</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Medium/Large - Existing Licence</th>
-                    <td>£3,165.00</td>
-                    <td>£3,356.50</td>
-                    <td>£6,521.50</td>
-                    <td>£3,881.50</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Medium/Large - New Licence</th>
-                    <td>£4,744.00</td>
-                    <td>£3,356.50</td>
-                    <td>£8,100.50</td>
-                    <td>£5,460.50</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <p class="calculation-note">
-        Sponsor costs and combined totals assume that the
-        Immigration Skills Charge applies, unless explicitly
-        identified as exempt. Optional ETA fees, priority services,
-        professional fees and potential refunds are excluded.
-    </p>
-
-    <p class="calculation-note">
-        Applicant expenses become employer costs only where the
-        employer agrees to fund or reimburse them. The employer
-        must not recover prohibited sponsorship charges from
-        the employee.
-    </p>
-
-    <!-- Subsequent fee changes -->
-
-    <h3>Fee Changes from 8 April 2026</h3>
-
-    <p>
-        Several Home Office fees increased two days after the
-        planned assignment start date.
-    </p>
-
-    <div class="table-wrapper">
-
-        <table class="results-table">
-
-            <thead>
-                <tr>
-                    <th scope="col">Cost Component</th>
-                    <th scope="col">Before 8 April 2026</th>
-                    <th scope="col">From 8 April 2026</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <th scope="row">Visa Application Fee</th>
-                    <td>£769.00</td>
-                    <td>£819.00</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Small Sponsor Licence</th>
-                    <td>£574.00</td>
-                    <td>£611.00</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Large Sponsor Licence</th>
-                    <td>£1,579.00</td>
-                    <td>£1,682.00</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Electronic Travel Authorisation</th>
-                    <td>£16.00</td>
-                    <td>£20.00</td>
-                </tr>
-
-                <tr>
-                    <th scope="row">Certificate of Sponsorship</th>
-                    <td>£525.00</td>
-                    <td>£525.00</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <p class="calculation-note">
-        Actual immigration expenditure depends on the applicable
-        fees at the date of each application or sponsorship
-        transaction.
-    </p>
-
-    <p class="calculation-note">
-        Immigration costs are presented separately and are not
-        included in the financial assignment cost estimate.
-    </p>
-
-    <!-- Official immigration cost sources -->
-
-    <div class="source-links">
-
-        <h4>Official Sources</h4>
-
-        <ul>
-
-            <li>
-                <a href="https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-21-october-2025"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Home Office Immigration Fees - 11 November 2025
-                </a>
-            </li>
-
-            <li>
-                <a href="https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-april-2026"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Home Office Immigration Fees - 8 April 2026
-                </a>
-            </li>
-
-            <li>
-                <a href="https://www.gov.uk/uk-visa-sponsorship-employers/immigration-skills-charge"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Immigration Skills Charge - Rates and Exemptions
-                </a>
-            </li>
-
-            <li>
-                <a href="https://www.gov.uk/healthcare-immigration-application/how-much-pay"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Immigration Health Surcharge - Annual Rates
-                </a>
-            </li>
-
-            <li>
-                <a href="https://www.gov.uk/government/publications/immigration-health-surcharge-caseworker-guidance/immigration-health-surcharge-caseworker-guidance-accessible"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Immigration Health Surcharge - Calculation Guidance
-                </a>
-            </li>
-
-            <li>
-                <a href="https://www.gov.uk/healthcare-immigration-application/refunds"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Immigration Health Surcharge - Refund Eligibility
-                </a>
-            </li>
-
-        </ul>
-
-    </div>
-
-</section>
+
+            <!-- Immigration costs -->
+
+            <section class="immigration-costs">
+
+                <h3>Estimated Immigration Costs</h3>
+
+                <p>
+                    The following estimates use the historical immigration fees
+                    applicable to applications made in early 2026, before the
+                    assignment starts on 6 April 2026.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Cost Component</th>
+                                <th scope="col">Amount (GBP)</th>
+                                <th scope="col">Responsibility</th>
+                                <th scope="col">Applicability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Visa Application Fee</th>
+                                <td>£769.00</td>
+                                <td>Applicant</td>
+                                <td>Overseas application for up to three years</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Immigration Health Surcharge</th>
+                                <td>£2,587.50</td>
+                                <td>Applicant</td>
+                                <td>Estimated, subject to visa duration and exemptions</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Certificate of Sponsorship</th>
+                                <td>£525.00</td>
+                                <td>Sponsor</td>
+                                <td>Required for the proposed visa route</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Immigration Skills Charge</th>
+                                <td>£960.00 / £2,640.00</td>
+                                <td>Sponsor</td>
+                                <td>Depends on sponsor size and applicable exemptions</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Sponsor Licence</th>
+                                <td>£574.00 / £1,579.00</td>
+                                <td>Sponsor</td>
+                                <td>Only if a new sponsor licence is required</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Electronic Travel Authorisation</th>
+                                <td>£16.00</td>
+                                <td>Traveller</td>
+                                <td>Separate business visit, if required</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Immigration Health Surcharge explanation -->
+
+                <h4>Immigration Health Surcharge</h4>
+
+                <p>
+                    The standard annual Immigration Health Surcharge is £1,035.
+                    Visa permission is expected to extend beyond the two-year
+                    employment period. The surcharge is calculated in six-month
+                    increments, resulting in an estimated charge of:
+                </p>
+
+                <p>
+                    <strong>£1,035 × 2.5 years = £2,587.50</strong>
+                </p>
+
+                <p>
+                    The actual surcharge depends on the chargeable period of
+                    immigration permission. An eligible employee with a
+                    registered Swiss S1 certificate may qualify for a full
+                    or partial refund.
+                </p>
+
+                <!-- Immigration Skills Charge explanation -->
+
+                <h4>Immigration Skills Charge</h4>
+
+                <p>
+                    The Immigration Skills Charge depends on the size of the
+                    sponsoring organisation and the duration of sponsored
+                    employment.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Period</th>
+                                <th scope="col">Small or Charitable Sponsor</th>
+                                <th scope="col">Medium or Large Sponsor</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">First 12 Months</th>
+                                <td>£480.00</td>
+                                <td>£1,320.00</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Following 6 Months</th>
+                                <td>£240.00</td>
+                                <td>£660.00</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Final 6 Months</th>
+                                <td>£240.00</td>
+                                <td>£660.00</td>
+                            </tr>
+
+                            <tr class="subtotal-row">
+                                <th scope="row">Total for Two Years</th>
+                                <td>£960.00</td>
+                                <td>£2,640.00</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The specific EU intra-company transfer exemption does not
+                    apply to the stated Swiss nationality and home-country
+                    scenario. However, occupation-specific exemptions may
+                    apply. The employee's occupation code must therefore be
+                    confirmed.
+                </p>
+
+                <!-- Estimated immigration expenditure scenarios -->
+
+                <h3>Estimated Total Immigration Expenditure</h3>
+
+                <p>
+                    The following scenarios account for the sponsor's size,
+                    existing licence status and potential Immigration Skills
+                    Charge exemptions.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Employer Scenario</th>
+                                <th scope="col">Sponsor Cost</th>
+                                <th scope="col">Applicant Cost</th>
+                                <th scope="col">Combined Total</th>
+                                <th scope="col">Total if ISC Exempt</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Small - Existing Licence</th>
+                                <td>£1,485.00</td>
+                                <td>£3,356.50</td>
+                                <td>£4,841.50</td>
+                                <td>£3,881.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Small - New Licence</th>
+                                <td>£2,059.00</td>
+                                <td>£3,356.50</td>
+                                <td>£5,415.50</td>
+                                <td>£4,455.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Medium/Large - Existing Licence</th>
+                                <td>£3,165.00</td>
+                                <td>£3,356.50</td>
+                                <td>£6,521.50</td>
+                                <td>£3,881.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Medium/Large - New Licence</th>
+                                <td>£4,744.00</td>
+                                <td>£3,356.50</td>
+                                <td>£8,100.50</td>
+                                <td>£5,460.50</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="calculation-note">
+                    Sponsor costs and combined totals assume that the
+                    Immigration Skills Charge applies, unless explicitly
+                    identified as exempt. Optional ETA fees, priority services,
+                    professional fees and potential refunds are excluded.
+                </p>
+
+                <p class="calculation-note">
+                    Applicant expenses become employer costs only where the
+                    employer agrees to fund or reimburse them. The employer
+                    must not recover prohibited sponsorship charges from
+                    the employee.
+                </p>
+
+                <!-- Subsequent fee changes -->
+
+                <h3>Fee Changes from 8 April 2026</h3>
+
+                <p>
+                    Several Home Office fees increased two days after the
+                    planned assignment start date.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Cost Component</th>
+                                <th scope="col">Before 8 April 2026</th>
+                                <th scope="col">From 8 April 2026</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Visa Application Fee</th>
+                                <td>£769.00</td>
+                                <td>£819.00</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Small Sponsor Licence</th>
+                                <td>£574.00</td>
+                                <td>£611.00</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Large Sponsor Licence</th>
+                                <td>£1,579.00</td>
+                                <td>£1,682.00</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Electronic Travel Authorisation</th>
+                                <td>£16.00</td>
+                                <td>£20.00</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Certificate of Sponsorship</th>
+                                <td>£525.00</td>
+                                <td>£525.00</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="calculation-note">
+                    Actual immigration expenditure depends on the applicable
+                    fees at the date of each application or sponsorship
+                    transaction.
+                </p>
+
+                <p class="calculation-note">
+                    Immigration costs are presented separately and are not
+                    included in the financial assignment cost estimate.
+                </p>
+
+                <!-- Official immigration cost sources -->
+
+                <div class="source-links">
+
+                    <h4>Official Sources</h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-21-october-2025"
+                                target="_blank" rel="noopener noreferrer">
+                                Home Office Immigration Fees - 11 November 2025
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-april-2026"
+                                target="_blank" rel="noopener noreferrer">
+                                Home Office Immigration Fees - 8 April 2026
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.gov.uk/uk-visa-sponsorship-employers/immigration-skills-charge"
+                                target="_blank" rel="noopener noreferrer">
+                                Immigration Skills Charge - Rates and Exemptions
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.gov.uk/healthcare-immigration-application/how-much-pay" target="_blank"
+                                rel="noopener noreferrer">
+                                Immigration Health Surcharge - Annual Rates
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.gov.uk/government/publications/immigration-health-surcharge-caseworker-guidance/immigration-health-surcharge-caseworker-guidance-accessible"
+                                target="_blank" rel="noopener noreferrer">
+                                Immigration Health Surcharge - Calculation Guidance
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.gov.uk/healthcare-immigration-application/refunds" target="_blank"
+                                rel="noopener noreferrer">
+                                Immigration Health Surcharge - Refund Eligibility
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </section>
 
 
             <!-- Processing times -->
 
-            
-<!-- Immigration processing times -->
 
-<section class="processing-times">
+            <!-- Immigration processing times -->
 
-    <h3>Estimated Processing Times</h3>
+            <section class="processing-times">
 
-    <p>
-        The following processing times should be considered when
-        planning the employee's international assignment.
-    </p>
+                <h3>Estimated Processing Times</h3>
 
-    <div class="table-wrapper">
+                <p>
+                    The following processing times should be considered when
+                    planning the employee's international assignment.
+                </p>
 
-        <table class="results-table">
+                <div class="table-wrapper">
 
-            <thead>
-                <tr>
-                    <th scope="col">Application Stage</th>
-                    <th scope="col">Estimated Processing Time</th>
-                    <th scope="col">Additional Information</th>
-                </tr>
-            </thead>
+                    <table class="results-table">
 
-            <tbody>
+                        <thead>
+                            <tr>
+                                <th scope="col">Application Stage</th>
+                                <th scope="col">Estimated Processing Time</th>
+                                <th scope="col">Additional Information</th>
+                            </tr>
+                        </thead>
 
-                <tr>
-                    <th scope="row">Sponsor Licence Application</th>
-                    <td>Usually under 8 weeks</td>
-                    <td>
-                        Required only if an appropriate licence
-                        is not already held.
-                    </td>
-                </tr>
+                        <tbody>
 
-                <tr>
-                    <th scope="row">Certificate of Sponsorship</th>
-                    <td>Variable</td>
-                    <td>
-                        Depends on the sponsor licence status
-                        and available CoS allocation.
-                    </td>
-                </tr>
+                            <tr>
+                                <th scope="row">Sponsor Licence Application</th>
+                                <td>Usually under 8 weeks</td>
+                                <td>
+                                    Required only if an appropriate licence
+                                    is not already held.
+                                </td>
+                            </tr>
 
-                <tr>
-                    <th scope="row">Work Visa Application</th>
-                    <td>Usually 3 weeks</td>
-                    <td>
-                        Overseas application following identity
-                        verification and submission.
-                    </td>
-                </tr>
+                            <tr>
+                                <th scope="row">Certificate of Sponsorship</th>
+                                <td>Variable</td>
+                                <td>
+                                    Depends on the sponsor licence status
+                                    and available CoS allocation.
+                                </td>
+                            </tr>
 
-                <tr>
-                    <th scope="row">Electronic Travel Authorisation</th>
-                    <td>Usually 1 day; allow 3 working days</td>
-                    <td>
-                        Separate pre-assignment business visit,
-                        where required.
-                    </td>
-                </tr>
+                            <tr>
+                                <th scope="row">Work Visa Application</th>
+                                <td>Usually 3 weeks</td>
+                                <td>
+                                    Overseas application following identity
+                                    verification and submission.
+                                </td>
+                            </tr>
 
-            </tbody>
+                            <tr>
+                                <th scope="row">Electronic Travel Authorisation</th>
+                                <td>Usually 1 day; allow 3 working days</td>
+                                <td>
+                                    Separate pre-assignment business visit,
+                                    where required.
+                                </td>
+                            </tr>
 
-        </table>
+                        </tbody>
 
-    </div>
+                    </table>
 
-    <!-- Optional priority services -->
+                </div>
 
-    <h4>Optional Priority Services</h4>
+                <!-- Optional priority services -->
 
-    <div class="table-wrapper">
+                <h4>Optional Priority Services</h4>
 
-        <table class="results-table">
+                <div class="table-wrapper">
 
-            <thead>
-                <tr>
-                    <th scope="col">Service</th>
-                    <th scope="col">Additional Fee</th>
-                    <th scope="col">Indicative Processing Time</th>
-                </tr>
-            </thead>
+                    <table class="results-table">
 
-            <tbody>
+                        <thead>
+                            <tr>
+                                <th scope="col">Service</th>
+                                <th scope="col">Additional Fee</th>
+                                <th scope="col">Indicative Processing Time</th>
+                            </tr>
+                        </thead>
 
-                <tr>
-                    <th scope="row">Sponsor Licence Priority</th>
-                    <td>£750.00</td>
-                    <td>10 working days</td>
-                </tr>
+                        <tbody>
 
-                <tr>
-                    <th scope="row">Visa Priority Service</th>
-                    <td>£500.00</td>
-                    <td>Usually 5 working days</td>
-                </tr>
+                            <tr>
+                                <th scope="row">Sponsor Licence Priority</th>
+                                <td>£750.00</td>
+                                <td>10 working days</td>
+                            </tr>
 
-                <tr>
-                    <th scope="row">Visa Super Priority Service</th>
-                    <td>£1,000.00</td>
-                    <td>Usually by the end of the next working day</td>
-                </tr>
+                            <tr>
+                                <th scope="row">Visa Priority Service</th>
+                                <td>£500.00</td>
+                                <td>Usually 5 working days</td>
+                            </tr>
 
-            </tbody>
+                            <tr>
+                                <th scope="row">Visa Super Priority Service</th>
+                                <td>£1,000.00</td>
+                                <td>Usually by the end of the next working day</td>
+                            </tr>
 
-        </table>
+                        </tbody>
 
-    </div>
+                    </table>
 
-    <p class="calculation-note">
-        Priority services are optional and depend on availability
-        and application circumstances. Their costs are excluded
-        from the standard immigration expenditure estimates.
-    </p>
+                </div>
 
-    <!-- Assignment planning -->
+                <p class="calculation-note">
+                    Priority services are optional and depend on availability
+                    and application circumstances. Their costs are excluded
+                    from the standard immigration expenditure estimates.
+                </p>
 
-    <h4>Assignment Planning Considerations</h4>
+                <!-- Assignment planning -->
 
-    <ul>
+                <h4>Assignment Planning Considerations</h4>
 
-        <li>
-            Confirm sponsor licence status sufficiently in advance
-            of the planned assignment start date.
-        </li>
+                <ul>
 
-        <li>
-            Obtain the Certificate of Sponsorship before submitting
-            the work visa application.
-        </li>
+                    <li>
+                        Confirm sponsor licence status sufficiently in advance
+                        of the planned assignment start date.
+                    </li>
 
-        <li>
-            The employee can normally apply for the proposed work
-            visa up to three months before the employment start date.
-        </li>
+                    <li>
+                        Obtain the Certificate of Sponsorship before submitting
+                        the work visa application.
+                    </li>
 
-        <li>
-            Allow sufficient time for document preparation,
-            identity verification and potential processing delays.
-        </li>
+                    <li>
+                        The employee can normally apply for the proposed work
+                        visa up to three months before the employment start date.
+                    </li>
 
-        <li>
-            Obtain appropriate evidence of Swiss social security
-            coverage separately before the assignment begins.
-        </li>
+                    <li>
+                        Allow sufficient time for document preparation,
+                        identity verification and potential processing delays.
+                    </li>
 
-    </ul>
+                    <li>
+                        Obtain appropriate evidence of Swiss social security
+                        coverage separately before the assignment begins.
+                    </li>
 
-    <p class="calculation-note">
-        Processing times are indicative rather than guaranteed
-        and may vary depending on individual circumstances
-        and application requirements.
-    </p>
+                </ul>
 
-    <!-- Official processing time sources -->
+                <p class="calculation-note">
+                    Processing times are indicative rather than guaranteed
+                    and may vary depending on individual circumstances
+                    and application requirements.
+                </p>
 
-    <div class="source-links">
+                <!-- Official processing time sources -->
 
-        <h4>Official Sources</h4>
+                <div class="source-links">
 
-        <ul>
+                    <h4>Official Sources</h4>
 
-            <li>
-                <a href="https://www.gov.uk/uk-visa-sponsorship-employers/apply-for-your-licence"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Sponsor Licence Applications and Processing Times
-                </a>
-            </li>
+                    <ul>
 
-            <li>
-                <a href="https://www.gov.uk/uk-visa-sponsorship-employers/certificates-of-sponsorship"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Certificate of Sponsorship Requirements
-                </a>
-            </li>
+                        <li>
+                            <a href="https://www.gov.uk/uk-visa-sponsorship-employers/apply-for-your-licence"
+                                target="_blank" rel="noopener noreferrer">
+                                Sponsor Licence Applications and Processing Times
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Overseas Visa Processing Times
-                </a>
-            </li>
+                        <li>
+                            <a href="https://www.gov.uk/uk-visa-sponsorship-employers/certificates-of-sponsorship"
+                                target="_blank" rel="noopener noreferrer">
+                                Certificate of Sponsorship Requirements
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://www.gov.uk/eta/apply"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Electronic Travel Authorisation Applications
-                </a>
-            </li>
+                        <li>
+                            <a href="https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk"
+                                target="_blank" rel="noopener noreferrer">
+                                Overseas Visa Processing Times
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://www.gov.uk/faster-decision-visa-settlement"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Priority Visa Processing Services
-                </a>
-            </li>
+                        <li>
+                            <a href="https://www.gov.uk/eta/apply" target="_blank" rel="noopener noreferrer">
+                                Electronic Travel Authorisation Applications
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://www.gov.uk/senior-specialist-worker-visa"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Senior or Specialist Worker Visa - Application Timing
-                </a>
-            </li>
+                        <li>
+                            <a href="https://www.gov.uk/faster-decision-visa-settlement" target="_blank"
+                                rel="noopener noreferrer">
+                                Priority Visa Processing Services
+                            </a>
+                        </li>
 
-        </ul>
+                        <li>
+                            <a href="https://www.gov.uk/senior-specialist-worker-visa" target="_blank"
+                                rel="noopener noreferrer">
+                                Senior or Specialist Worker Visa - Application Timing
+                            </a>
+                        </li>
 
-    </div>
+                    </ul>
 
-</section>
+                </div>
+
+            </section>
 
             <!-- Immigration assumptions -->
 
@@ -1526,53 +2114,55 @@
                         The employee's occupation code has not been specified.
                     </li>
                     <li>
-                        The UK subsidiary's sponsor licence status and employer size have not been confirmed. 
+                        The UK subsidiary's sponsor licence status and employer size have not been confirmed.
                     </li>
                     <li>
-                        Immigration fees must be assess against thier applicable effective dates.
+                        Immigration fees must be assessed against thier applicable effective dates.
                     </li>
                     <li>
-                        Final immigration eligibility depends on the employee and employer satisfying the relevant requiremets.
+                        Final immigration eligibility depends on the employee and employer satisfying the relevant
+                        requirements.
                     </li>
                     <li>
-    Immigration fees are based on applications made in early
-    2026 before the planned assignment start date.
-</li>
+                        Immigration fees are based on applications made in early
+                        2026 before the planned assignment start date.
+                    </li>
 
-<li>
-    The Immigration Health Surcharge assumes a chargeable
-    permission period exceeding two years but not exceeding
-    two and a half years.
-</li>
+                    <li>
+                        The Immigration Health Surcharge assumes a chargeable
+                        permission period exceeding two years but not exceeding
+                        two and a half years.
+                    </li>
 
-<li>
-    No Immigration Health Surcharge refund has been assumed.
-</li>
+                    <li>
+                        No Immigration Health Surcharge refund has been assumed.
+                    </li>
 
-<li>
-    The Immigration Skills Charge depends on the sponsor's
-    size, sponsored employment period and applicable exemptions.
-</li>
+                    <li>
+                        The Immigration Skills Charge depends on the sponsor's
+                        size, sponsored employment period and applicable exemptions.
+                    </li>
 
-<li>
-    Applicant expenses are separate from compulsory sponsor
-    expenses unless the employer agrees to fund them.
-</li>
+                    <li>
+                        Applicant expenses are separate from compulsory sponsor
+                        expenses unless the employer agrees to fund them.
+                    </li>
 
-<li>
-    Optional priority services, professional fees and additional
-    travel expenses are excluded from the standard immigration
-    cost estimates.
-</li>
+                    <li>
+                        Optional priority services, professional fees and additional
+                        travel expenses are excluded from the standard immigration
+                        cost estimates.
+                    </li>
 
-<li>
-    Immigration expenses are not included in the financial
-    assignment cost calculation.
-</li>
+                    <li>
+                        Immigration expenses are not included in the financial
+                        assignment cost calculation.
+                    </li>
 
                 </ul>
                 <p>
-                    This information is intended for estimation and planning purposes and should not be treated as professional immigration advice. 
+                    This information is intended for estimation and planning purposes and should not be treated as
+                    professional immigration advice.
                 </p>
             </div>
 
