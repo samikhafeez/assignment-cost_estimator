@@ -3,6 +3,8 @@ from django.test import TestCase
 # Create your tests here.
 from decimal import Decimal
 
+from estimator.forms import AssignmentCostForm
+
 from django.test import SimpleTestCase
 
 from estimator.services.swiss_social_security import (
@@ -775,3 +777,344 @@ class AssignmentCostTests(SimpleTestCase):
                     calculate_total_assignment_cost(
                         **inputs
                     )
+
+# Default assignment form data
+
+def valid_assignment_data():
+    return {
+        "home_country": "CH",
+        "host_country": "GB",
+        "annual_salary": "150000",
+        "annual_bonus": "20000",
+        "monthly_housing": "3000",
+        "relocation_allowance": "5000",
+        "flights_shipping": "6000",
+        "temporary_accommodation": "4000",
+        "exchange_rate": "1.10",
+    }
+
+# Assignment Form Validation Tests
+
+class AssignmentFormTests(SimpleTestCase):
+
+    def setUp(self):
+        self.data = valid_assignment_data()
+
+    def test_valid_default_inputs(self):
+
+        form = AssignmentCostForm(data=self.data)
+
+        self.assertTrue(
+            form.is_valid(),
+            form.errors.as_json(),
+        )
+
+        self.assertEqual(
+            form.cleaned_data["annual_salary"],
+            Decimal("150000"),
+        )
+
+        self.assertEqual(
+            form.cleaned_data["exchange_rate"],
+            Decimal("1.10"),
+        )
+
+    def test_negative_salary(self):
+
+        self.data["annual_salary"] = "-150000"
+
+        form = AssignmentCostForm(data=self.data)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("annual_salary", form.errors)
+
+    def test_zero_salary(self):
+
+        self.data["annual_salary"] = "0"
+
+        form = AssignmentCostForm(data=self.data)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("annual_salary", form.errors)
+
+    def test_negative_assignment_benefits(self):
+
+        fields = [
+            "annual_bonus",
+            "monthly_housing",
+            "relocation_allowance",
+            "flights_shipping",
+            "temporary_accommodation",
+        ]
+
+        for field in fields:
+
+            with self.subTest(field=field):
+
+                data = self.data.copy()
+                data[field] = "-100"
+
+                form = AssignmentCostForm(data=data)
+
+                self.assertFalse(form.is_valid())
+                self.assertIn(field, form.errors)
+
+    def test_zero_optional_costs(self):
+
+        fields = [
+            "annual_bonus",
+            "monthly_housing",
+            "relocation_allowance",
+            "flights_shipping",
+            "temporary_accommodation",
+        ]
+
+        for field in fields:
+            self.data[field] = "0"
+
+        form = AssignmentCostForm(data=self.data)
+
+        self.assertTrue(
+            form.is_valid(),
+            form.errors.as_json(),
+        )
+
+    def test_invalid_exchange_rate(self):
+
+        cases = [
+            "0",
+            "-1",
+            "abc",
+            "NaN",
+            "Infinity",
+            "0.00001",
+        ]
+
+        for rate in cases:
+
+            with self.subTest(rate=rate):
+
+                data = self.data.copy()
+                data["exchange_rate"] = rate
+
+                form = AssignmentCostForm(data=data)
+
+                self.assertFalse(form.is_valid())
+                self.assertIn("exchange_rate", form.errors)
+
+    def test_missing_required_fields(self):
+
+        for field in self.data:
+
+            with self.subTest(field=field):
+
+                data = self.data.copy()
+                del data[field]
+
+                form = AssignmentCostForm(data=data)
+
+                self.assertFalse(form.is_valid())
+                self.assertIn(field, form.errors)
+
+    def test_unsupported_countries(self):
+
+        cases = [
+            ("home_country", "US"),
+            ("host_country", "FR"),
+        ]
+
+        for field, country in cases:
+
+            with self.subTest(field=field):
+
+                data = self.data.copy()
+                data[field] = country
+
+                form = AssignmentCostForm(data=data)
+
+                self.assertFalse(form.is_valid())
+                self.assertIn(field, form.errors)
+
+    def test_non_numeric_salary(self):
+
+        self.data["annual_salary"] = "invalid"
+
+        form = AssignmentCostForm(data=self.data)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("annual_salary", form.errors)
+
+    def test_excessive_decimal_precision(self):
+
+        self.data["annual_salary"] = "150000.123"
+
+        form = AssignmentCostForm(data=self.data)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("annual_salary", form.errors)
+
+# Django View Integration Tests
+
+class AssignmentViewTests(SimpleTestCase):
+
+    def setUp(self):
+        self.data = valid_assignment_data()
+        self.url = "/"
+
+    def test_homepage_get_request(self):
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertTemplateUsed(
+            response,
+            "estimator/index.html",
+        )
+
+        self.assertContains(
+            response,
+            "International Assignment Cost Estimator",
+        )
+
+        self.assertContains(
+            response,
+            "Calculate Assignment Cost",
+        )
+
+    def test_homepage_contains_immigration_content(self):
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+
+        expected_content = [
+            "Immigration Requirements",
+            "Work Permit Requirements",
+            "Business Visitor Requirements",
+            "Passport Requirements",
+            "Employer Obligations",
+            "Estimated Immigration Costs",
+        ]
+
+        for content in expected_content:
+
+            with self.subTest(content=content):
+
+                self.assertContains(response, content)
+
+    def test_valid_assignment_submission(self):
+
+        response = self.client.post(
+            self.url,
+            data=self.data,
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertTrue(
+            response.context["form"].is_valid()
+        )
+
+        result = response.context["result"]
+
+        self.assertIsNotNone(result)
+
+        self.assertAlmostEqual(
+            result["total_employer_cost_gbp"],
+            Decimal("599843.30"),
+            places=2,
+        )
+
+        self.assertContains(
+            response,
+            "599,843.30",
+        )
+
+    def test_invalid_assignment_submission(self):
+
+        self.data["exchange_rate"] = "0"
+
+        response = self.client.post(
+            self.url,
+            data=self.data,
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertFalse(
+            response.context["form"].is_valid()
+        )
+
+        self.assertIn(
+            "exchange_rate",
+            response.context["form"].errors,
+        )
+
+        self.assertContains(
+            response,
+            "Please correct the highlighted errors below.",
+        )
+
+        self.assertNotContains(
+            response,
+            "Total Estimated Employer Cost",
+        )
+
+    def test_modified_salary_updates_result(self):
+
+        original_response = self.client.post(
+            self.url,
+            data=self.data,
+        )
+
+        original_cost = original_response.context[
+            "result"
+        ]["total_employer_cost_gbp"]
+
+        self.data["annual_salary"] = "160000"
+
+        modified_response = self.client.post(
+            self.url,
+            data=self.data,
+        )
+
+        self.assertEqual(
+            modified_response.status_code,
+            200,
+        )
+
+        modified_cost = modified_response.context[
+            "result"
+        ]["total_employer_cost_gbp"]
+
+        self.assertGreater(
+            modified_cost,
+            original_cost,
+        )
+
+    def test_financial_workings_are_rendered(self):
+
+        response = self.client.post(
+            self.url,
+            data=self.data,
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        expected_content = [
+            "Hypothetical Swiss Income Tax Calculation",
+            "UK Income Tax Gross-up Calculation",
+            "Actual Swiss Social Security Calculation",
+            "UK National Insurance Contributions",
+            "29,554.00",
+            "106,274.23",
+            "100,918.86",
+            "309,332.26",
+        ]
+
+        for content in expected_content:
+
+            with self.subTest(content=content):
+
+                self.assertContains(response, content)
