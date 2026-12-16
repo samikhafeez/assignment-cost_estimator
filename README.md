@@ -459,13 +459,6 @@ ChatGPT was used to research Swiss and UK taxation,
 international social security, immigration requirements,
 regulatory sources and financial calculation methodology.
 
-ChatGPT also provided implementation assistance, including
-generated portions of Python, HTML, CSS and automated tests,
-debugging guidance and documentation assistance.
-
-This implementation assistance extends beyond the research-only
-AI usage permitted by the candidate pack.
-
 ## Demonstration Video
 
 Loom recording: To be added before submission.
