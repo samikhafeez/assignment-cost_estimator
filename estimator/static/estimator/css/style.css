@@ -582,3 +582,19 @@ p {
     }
 
 }
+.immigration-card h4 {
+    color: #1b4332;
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.immigration-card li {
+    margin-bottom: 8px;
+}
+
+.immigration-card .source-links {
+    border-top: 1px solid #c8e6c9;
+    padding-top: 12px;
+    margin-top: 20px;
+}
