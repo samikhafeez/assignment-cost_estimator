@@ -1,6 +1,3 @@
-from django.test import TestCase
-
-# Create your tests here.
 from decimal import Decimal
 
 from estimator.forms import AssignmentCostForm
@@ -1101,16 +1098,31 @@ class AssignmentViewTests(SimpleTestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-
+        
         expected_content = [
-            "Hypothetical Swiss Income Tax Calculation",
-            "UK Income Tax Gross-up Calculation",
-            "Actual Swiss Social Security Calculation",
-            "UK National Insurance Contributions",
-            "29,554.00",
-            "106,274.23",
-            "100,918.86",
-            "309,332.26",
+                "Hypothetical Swiss Income Tax Calculation",
+                "UK Income Tax Gross-up Calculation",
+                "Actual Swiss Social Security Calculation",
+                "UK National Insurance Contributions",
+                "29,554.00",
+                "106,274.23",
+                "100,918.86",
+                "309,332.26",
+                "297,831.83",
+                "13,455.95",
+                "12,955.68",
+                "2,165.33",
+                "2,084.82",
+                "773.33",
+                "744.58",
+                "148,200.00",
+                "1,630.20",
+                "18,024.81",
+                "17,415.29",
+                "3,170.66",
+                "3,052.78",
+                "21,195.47",
+                "20,468.06",
         ]
 
         for content in expected_content:
@@ -1118,3 +1130,6 @@ class AssignmentViewTests(SimpleTestCase):
             with self.subTest(content=content):
 
                 self.assertContains(response, content)
+
+        self.assertNotContains(response, "{{")
+        self.assertNotContains(response, "}}")

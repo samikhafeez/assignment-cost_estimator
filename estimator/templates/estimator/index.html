@@ -837,62 +837,38 @@
 
                             <tr>
                                 <th scope="row">Old Age and Survivors Insurance (AHV)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.ahv_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.ahv_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.ahv_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.ahv_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">Disability Insurance (IV)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.iv_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.iv_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.iv_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.iv_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">Loss of Earnings Compensation (EO)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.eo_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.eo_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.eo_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.eo_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">Unemployment Insurance Earnings Base</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_base_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_base_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_base_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_base_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">Unemployment Insurance (ALV)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.swiss_contribution_breakdown.alv_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr class="subtotal-row">
                                 <th scope="row">Total Employee Contributions</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.employee_contributions_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.employee_contributions_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.employee_contributions_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.employee_contributions_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr class="category-row">
@@ -901,32 +877,20 @@
 
                             <tr>
                                 <th scope="row">Employer Basic Contributions</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.employer_basic_contributions_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.employer_basic_contributions_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.employer_basic_contributions_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.employer_basic_contributions_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">Employer Family Allowance Contributions</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.employer_family_allowance_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.employer_family_allowance_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.employer_family_allowance_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.employer_family_allowance_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr class="subtotal-row">
                                 <th scope="row">Total Employer Contributions</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.employer_total_contributions_chf|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.employer_total_contributions_chf|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.employer_total_contributions_chf|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.employer_total_contributions_chf|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr class="category-row">
@@ -1012,32 +976,20 @@
 
                             <tr>
                                 <th scope="row">UK Employee National Insurance (GBP)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.uk_employee_ni_gbp|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.uk_employee_ni_gbp|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.uk_employee_ni_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.uk_employee_ni_gbp|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">UK Employer National Insurance (GBP)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.uk_employer_ni_gbp|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.uk_employer_ni_gbp|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.uk_employer_ni_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.uk_employer_ni_gbp|floatformat:"2g" }}</td>
                             </tr>
 
                             <tr>
                                 <th scope="row">UK Class 1A National Insurance (GBP)</th>
-                                <td>{{
-                                    y1.social_security_gross_up.social_security_breakdown.uk_class_1a_ni_gbp|floatformat:"2g"
-                                    }}</td>
-                                <td>{{
-                                    y2.social_security_gross_up.social_security_breakdown.uk_class_1a_ni_gbp|floatformat:"2g"
-                                    }}</td>
+                                <td>{{ y1.social_security_gross_up.social_security_breakdown.uk_class_1a_ni_gbp|floatformat:"2g" }}</td>
+                                <td>{{ y2.social_security_gross_up.social_security_breakdown.uk_class_1a_ni_gbp|floatformat:"2g" }}</td>
                             </tr>
 
                         </tbody>
