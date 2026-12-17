@@ -488,7 +488,7 @@ Additional documentation is available in the docs/ directory:
 - Exportable financial reports.
 - Production deployment.
 
-## AI Tool Usage
+
 
 ## AI Tool Usage
 
@@ -502,7 +502,7 @@ Claude was used for regulatory research, research verification, independent tech
 
 ## Demonstration Video
 
-Loom recording: To be added before submission.
+https://www.loom.com/share/1fbeeb4b5cc341e5b15ecd4e4f99fbae
 
 ## Author
 
@@ -516,3 +516,6 @@ University of Bradford
 - Portfolio: https://samikhafeez.com
 
 Developed for The Cozm Associate AI Engineer technical assessment.
+
+
+
